@@ -78,6 +78,12 @@
   .lk b{font-size:14px}
   .lk input{height:36px;font-size:12px;padding:0 8px}
   .lk .btn{height:34px;font-size:12px;align-self:flex-start}
+  .lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);flex-shrink:0}
+  .lang button{border:0;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;min-width:44px;height:34px;padding:0 10px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--pu)}
+  .lang.dark{background:#EEE6F6}.lang.dark button{color:var(--ink)}.lang.dark button.on{background:var(--pu);color:#fff}
+  .lang button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+  .ltop{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
 </style>
@@ -86,12 +92,12 @@
 <body>
 <div class="login" id="vLogin">
   <form class="lbox" id="lf" action="javascript:void(0)" onsubmit="return false">
-    <img src="data:image/png;base64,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" alt="Innovative University College">
-    <h1>Dashboard Master</h1>
-    <p class="note" style="margin:0">Semakan penuh: rekod pelajar, SKPG, QR, e-mel, kehadiran, sijil, transkrip dan catatan.</p>
-    <div><label for="pin">PIN master</label><input id="pin" type="password" autocomplete="off" required></div>
+    <div class="ltop"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAABuCAYAAABBY1qRAAAbaElEQVR42u1dPZbjOJKOzk1nrX1xgHZg7AXo7npsr13WEZRHSL321iu566WO0DzC0F0TV8AV4I65RpHdMVEIIACSEiUF3svXM1lKigSBD/HzxRe//P7rH2DDhg0bG48OAHoAQAAIADACQHzUh3m392lDGAMAOLK447zgvU2NDcXa+ZzBkgLnZV5DBpQ2nmIgWeiR/M4DwIeBpQ0FUHbsd6cZJC+vBpRILI1nAYeodCnudX+5Eckz0HfjG78LE9/rFPdh47ncZ+pVuHk9+cLakfaIezXXu5tPDQSAqzBxjlgk08EBsp+fZ5x/cs/9nS2eLUBur+cKAPCt0d2J7L8LCEfDj5cYbvYqBrYGxtmriIq1o/390wElzib0wEBQAsqv+TOX+XNHi08sADkQIBgVAepHspJt2GgFyj6xjrqC97XsIW5VhoMbTJsB5QIoPXPLYsF9w9kK8/NETQeIcXGAhCcLIyxj3PhwMuB9nRFYGKdmXOHvuORyreuzA+XiZp8SkxYKJ0skYNnPP37ewLcGTCTP0gvxkhJQPhKQ+kcNnNs4xFhYDq5iz9O/vRBgDI9uhLwXTO8ToYnkwLDG+ujmn0Bigv5GADlsYBXFB7GsrgddnLdIAu71HY+SwKTeXGyMLeMG69wfPCSljru/CwC5WJBu5WRiIiHAgbifT549ALODHwHpXvnSt/rMEaxJf0N3uyNrZcmMT8SicOTAdWxNBMW770hsbLneSK6/eCwdy8xHEvLxjeuHXhOZtbXwSkMmSdgx7wqU9+OI5xPI33rBhaX36sg903sNhVzBcg1g74p/ZqH6dOR5Jhba6li2PJJQEJ2bwJKPkwK46H3SbHpuHfWKdynOzXsiUTHsSIHh1hiShx42sjA1Lvazx+i2CGtgxe8Xz4P+ew8/sqNAsqeQiX9fSGwrtcg/E0mFJft6EkJDy7WXGNm1ggJ2IgcsFtzTMREPRuLF8LV/JXMjjdP8zPxvL/O7jSw01mfoWx273yukK2VO7D1hhmNL/70jYEMTvjGRA7hmeLpxnpdRwfHtBYPMC/mIroBrka2Tn4CSZ7K3NM+jwMfL0RH6eTGMsK4q4GE5W7A+CD/C7TOkKFCpULGu3PxZEMBSuv4n2QyouD4CwBnKib7vyr1AD/qexeW4S4cJ68Zn7lcCLHrdmnul9/s1f8c58W8tXlWXMIBSn3OFayExmEo5E2nt83f5pcQCZPS/C31/bw2Tvbcl1q2MJXYvDJJwg5ivZoFyQNCuke8C/SoUmBjatbJYnrlD9qtxLyybsmc0mVig3tSsYU9AxCXKBGtGai5aY68x8/+j8D6nzCHhCoeetO4n9i7/bMCCxWL9TtfV20pQ2YqAHA/iHj961jvewZrccp6wAGRrvxczsfdBYX1EhWVMgdZnAKHLuLa9gu51ynwukrhhUJSplg6k0jwEVqCgIZxL1DWXAX9pbiILq3Qc6ASg9pl7/ZeD5H3Hzb+mcmUNAL9y5ch0kEwjJiyhiYRicpZmV1FOyq8fiAvVs9gVJlgXPLGIQix9ItYhEhexy7jNngDWkAknxIoSQK8A04mJT7iM5e1ICIAmW2LGs4vELe3Z30nutARWKfrR8vxjBYjyhNqQof+NLKm0xKM7ASw9AEzvKykvW1AIjNj8XNZkygq6MADvMgkeJDXFmvUwCmTmE4lVp2JqYyaLigwUUkmgKRMqoNlqLwBCCrBzricHg4nNF8z3eWb3SrO53wuu7JS4bp8AuCux4tasVy/Mn6sMSQR2MHTC931LrBNP3uUghEimt5UWmNX+wqEoQeMBLdxzwsr18yYLFR6GZJVIFR9jxu3FhDuHwv1LmXLPA/5CqWvuvaS+N3cvgQH4t/nnAwB+S4Akv994I6MkVhyisSK23WXWGf3bvnI9hHnugnTova+0CveyKM0abbPcjjbnuRiZ5HrVvMMcXzQScMACUHYZCz0qXP6hsKml++iZ9ewyMbgpY6R4wRpGRUy0dm/jxiGZlFWJpIqv9J68MiQRhOfCQmwWAQDfN6oAsKE7ZaeEDJok9RYrqFfhoG532MgbiY3XiCtYEhrS/gLGpRikBAiO0YQ0riVkvqtLENyRuedrLcO4wwHfC8k1GvuUONETA8Euw2hAQUIwZOZoE6CcTMS1aq4+LFTRZHns6fFIJO0SOJUOA2Sf0cTjNG43CKT2bmOjJe7gYcQMhnRCrDaQ58SCpY2K0umm53lrjDMuSsVn2E86DZ9w878SSEYlXWfNJsUd11ncAFB45jxmXHTMZGqnDL3nq6JEt+b+93C9JSzxICf1tG437JhYro5RRlL+5A/KxTu6UIFZlLd995oQxpr3hcqDQopnOlZfrfXaaIlj6fvjCvf7VrHsU8badpm5iSt40Kg46CIAxPdK1H9oTbkHsLBs3B5QJd1FpwTKTvm+I4nHYYKC4gUgSWWruwwxP7CuA5FRstwBDZgcharPJNt8RtoxBaqjINCTejYkrv9Y4lFGQpEwgLSx5abSVnDs3VqgBJRFt6zi3jxT3aGAEDNCDTV8wvOGiT28kWcUBKvSZZI4qRhybk1Na3ifb4LrvZx+C0drunFG3LLpz5mU2ToWiSuy5aXN5QqKR6UEga+ocU6pI0nxOyzwCccN91S8YX5hymji9soEV8zkTDSWtJMqrt4SyiRLdvZDqQ33zPGtVwY4fILv0GzanEBDTkSjy9SN5/qfeyFWpqnGaT04cCPRalDGOmMjUAblOslVoY0FVTHMkP//JD9fdM7eGWn1siE4mkVo4wgiG5rfX4VYGBLZrSuTN8sp94wFoAwKqorUajgW1JpOCaL8kLGOsVFdxzHC9rhy38dMUqemkGEpw+yF+0bGz8SEUDnt7vCxxChHptYMlRqE4UbEVBuvEaOMO4tFS+o319mKkIBhYMRkbIyFLRZspxT6yFmlKAD7QPalK9CHYkHItsuUGCKj6YSVlKtJafmOhfu+CrxSTLTgzcWj/zqU3iuItak+2MjESm2YdXdLDmPrd0Rh87kM5aakk0j5xWGDXjIlq0kisONGLZVzVUepFrZOAZTaZ+4aQyX8XX5fEa8MVKfgDepFcb+TU6t/MZFctGdVk5A1/ZRa/q7mfWDFRonzxrisrLyaNuppVCr/PFd6gLFhDscbl8ZG5bxEZXO9c+OhG3hLircKgPyCH0HOE2sQFSwh8zKcz5owS2v5nxfoQa1ueu3fnedN4ivm6lLJDilZRZrSYE82c1QUiUi0oaiwqq6g40GW5jyu7NxYIyVI38tYsVbG1Lt8V8jb94qWtZbMeT6gvCTcKSlMw8MvTgEGkRGjc9+xyLUhE3sobZqRVVhghorCrZGJEZ5TfWumFXoHVxLzjMpstwSWPfHuuBFDidbL/TrynaPSBU3FD2Oie2FMNEBzSpeZxh87Bq5YiNtCoUWE9C55k7ikHN0vv//6R65vzaCQxv9NWCifmRiB5uG+Nf7t14p2AiXX6yQE/LWu2W+GwQ85HPzcCzoczPPBRKvesEO8Fx+82swJfNVY09dbC5DmPtuAF+ts+QhegLcy3H3e5TtjpJ8au5aZ620HBzxYoqo7qGX4CnP/cPP9TjLZvQHDXTT6HsVFcQ1cW+oScjHZewFUzwjTgfTdsbHvvA9kLQTWo+fwQNnvAJJmQT32oI3gqfqMhx+x4xr3ZSAx40AAeFpB31gD/ryHvSNNvowPvN+8fyZwpm9YT3cDSgM0G5IFILULDZWbpEtIkvWJbou3eKYu44obUO43732GxB+O7rK/2zu0USl4u7WoLljBAJj4StoT6RnbQFv5ZEBp4+FitFEA33jAZmc29pv3WFlxJQl5+HvEkw0obextkaHif8MNG7ylVMYfJqkAj91zvq+oQMIjHWgGlDZezSI+Q5qYHWx6bjLvoCx/jivqvA0oLQ5l72oDN9BA8diEeInYfrfOB2ZR2oADluEBazYVWM1vl3Djo7JG2iX+loNnR34PhCblK58hVvytI/eGDDBqwB2F50s1zuoUkm6OfJb3y4lECSk2lA5yq9IVVNSRNGKj3N6Q4ezCirn76/oGlDbuLd4LQu8YutBH+LsG/xN+8DKxoREekuKKmJDVCoxryYFS07iLF28gE5aQ+rQMCTCJCXGLoFAfH9jBciXzdyLf5YioyVm4L0lIgluKY0alpyM8SnpfC5eWzruDfHfLgR0qi7xdJO0egAiOACkoiMp3F5ko8dmA0kZrP2zYiZjcCZsjEon+XKa051qCia5+KcvBkc3VJZp4LdcfC0T9lEK31DXxU2pmxSwcR9o8XApZ35RG7MDEbLGgz9kniPklIe+l8uYsNERLzXvP5r1Xaoz2mXt3id+jQuVJagGMAIBvhgdP1bDriHFF3OBajliSmu/7EqglGlGHkAHDrgAeXaan9JSwbLVgxCuLvle+B0fUvErc2H6evw7aiOXfE+ClmffW/YHM+gsVB3CpwOKvsMTbzmoi8Q6gEi1RdCgieNzos9jQAAsrBIm5TmbthpNaMKSu95lpOVGaG+pea3iry9+cMvceE64trKzp1lJ94gZ7C4U+Q5EdYqU2tdK7i+Z623i0zHZksUMsJA9ig9JVZMkkUGw4CURTiaK+0FAssM+mnvNUSMLUzH1UHAQjsdhoGERqPnatVKAPTMjYFVgLmOioyBuUYcLajxX9kP5q2WFAaeORrNyRbQzaVlSq3w4NnkqO4ydtuC7T4zsoLDsPPyd8MNMad4mpnSufj8fqqBiI9Aw0YcKfjYcPfGWfHWRq7dRq7oR7uWQy+lKDsiXOOwrALoVMogGljUca10RmNpBNIVl/4wpQlhIzKQGNXIwrss0qdW+chPsIkI4bDoke4qVmYecCFSjX8C0mnu0bYSEERWa+BOL0QJF6fwdFf/BOSPaNAoBK1wGA+i6MNmzcIwacS7CEAh0IVpTdBWXgv8u43V5hdU4FQJe6NrqKpMukEJQIGXrPFxH2xkRPnY8NBStwZQmjBKYp9ag+Y7mGWxHOrUrGxtZxyVu1apAsE05rgUzbZu525+KbPYvNRSVwOOV+0zRBy/ULXyhAgcUqA7Oaj4Ady3O4AmEdCjHZaJU5NuCBkjnxjmIOUeAdct5lye3OzUWvyDTXJK1gRWvfa4Fg7hJgHipI3bdaT5MQu+5YwqhXeALmett4Ci9hL6UZyQqj4IgZa3KqmDtX+MEVIFjTFGypgooVLvKiiP9nI/8SdlKKCgJQukK2+6e/NaC0YXHTclIn5/JKQDneWL19y+6JF6HCBhQcyj8Fwvmt32nIVGd1mQRcTMW8zfW28WpVRLiR6Cxm5ioKCaZYiMF6cj1k8c2U9blni9qlZr5ndeiorAI6b0QmX/PuJoHYj5kDLklvMqC0kbNAUAiGjxsBbrxDP+naGnYvJDioaIQmY557hom5uygowkeywV0CkOPGB1+YAXMkLqvLkOCB0Zamjd9fbIgxe4FWBRk+K0jNxSJYhtp6e/+crU2duKcKOf6hUIUSHmB+oqDO3Ql1zTlqUaik/9QyAHBjgRIKclPCou0FJSferE0CyrjzO5eYCxKdS/IELEZpI3saQ0aO6rOwMU8F8YbpDjG4VssqJ7ZQM3eSbuMpU7tND50/4QefsYd92/n+Y/6u5b+DkKi6ZLwLXDnvuNH7q6Eu+ZxFacMGCMmIISOg+p1YDSFRfTJkFrXfoUcN7vi3y/2elNa4L1xnSADUF5n3VEUJPXR6RsnZyiI/JWJ6lArlD9DbZiDg5xQcWy+UNBa5kwaUNmoaQn0WFu3A3EqnXJDhDiAZV1ikUwH8QaEWvvAUe8Fd/c56nTtC9EaByzhWik+0WpqfCdrQKaO643cKU/XkUHGkRj4UQied0k0HA0ob0JD57JSunquwVK83zt7HjUoavWIuJsW/X4UDaHF9NUmnWAGSNe+7z4gnc2V4V8iYw8oYeacoIUVWJZU7vFzjAWcxShvFBfvRKCwhLcbzjZM2cSOrNCispKC0pC6KwwILoP1ReeCg8n2fC8kilyFq1/bdzsUcx0pWhCZ00sKXNaC0oQbL8waCB1f4oTQTdnCvceXG1CYJvJJzqdnYl8aSv6nh8MLK0r9zo+ssqRNhgxgw7ZO0xSEwtrrdBpQ2asHyW+VJvyQcfhP0DHMWWWRE7KhsQRszNBop8O+VAM7vL7Dvq52bj3lOJ+XcLO/AFxp9RfjXuKuvPKDG+XsuFfNymZ9nUt5XVLzX5Zq5z4UN2hQXu0hajNIGVMbpPuBv8rHUNpa2MfUN1hImOuGVNrZn1TKpeOGin9ixuKXWZfbz3zvW6c9VXCOndDOw0kiqzuOVNd3nTCvflsPxmiCYI6MJle6NzltklUdB4YmMhPuIDGxDRRvhZqqaAaUNaCTxSny5tSRi33hPfi1XboVlskWG1yfAvmUut5acCyTmiCv7IfmVa25aEbY5CUDpDSitKufWzxXtNW82n9HWMGzBdlhA8tSS7d4KKJ+t7NHKOKGJY4eCYow/8OZC5gZqrTG0A+Hw45P0ggeQaUZBmxQzi9KswpbRkZ8+4S5yt2Y6kOQYb/CFGeIy/SyNaU435ILaqH+/fUXhgzegNGt1D+txIL1TSs/Zs3K7I2g0Ls/QCRSWkOh06BIHhT8Q+Nuop0JVFT68PZH2oI19xyLK+r2BE7eUwP0DdPXS9zq0bB/Ay+gYnGsSX8ajtAFKIYKvDWT+cb7O54OEUO4lD2ZjO1YG5bwu/NCPWnaAud42NJZkixUJBZm2sGFppA0bXHhkEgoQmg44A0pL1kAhafNVAMlIuIW0K2GnBEuL89mAHQojNl1XBpRwF0rKo4yTQnHlAj/TgJAkQoZM3PI0u0FHPSgtfm/DgNJGESRzqtvnjKhDJJSgAHJMcpiv4SszmsgqVwIc28tA1iY1bswzRdbfW5oTXPlMvHVuVJYhGlCaC/y0z5UTqb2ATtllUclBIduNhGoDhThpz2rLMVHvO63ctNoSPawIXQysMVdMdF5sLc/j84JMxYjyPU+MhA3EG9DwElPfs8UzGFA+IecQ4TVc75wsVqgkW0cmrEArYEoW1eK+awnEft78U8M8b0kZQlId4jJtbmnbjGuF7JojZXmYEVHu2f2kDoKPAhAPmUMTWZOxsdJDMKB8UDBDI5z/tUFy6tWhUXWoJ+44lwKTJP9dZfLpz/kezw2iDVuB5JeiWVhK2bxT8Pu6CqoWkrYJtYd3qTlcruLp27O54+8GDOZ2F6T2t1KAqXHNWkCSb3LYWU0dM4A3QHu4I2bumwLqnt0rh0qQTLXx/XimEJolc24LlPFByhTdHZ/BKXibnglySGAZErHUPTPZuQQYlVHDhJanpm/6SdGzZ21/oOWQwsxBGQr9sQeFW29AaZabqtHVo8Ynww2SSF0hPjqyRINEYzrt0PFRAqE+A5LXhFp4n7EOT/BzYmoolH+OJMaJLJFU8xxS3DMkFMyRtLjFxHscnyXB82aupoliVNxr2Pm9dhkw4L17AkneXDKu6umGLAEnMARScceJtDmQsuVaFsKVgJgn/NZzJVBJFmIU2jxEdnClYpZgQHlMNzUeuO+MHR7tSaRLpuTxmvm3fsOYnrTGJICZMiBOe6eX5qLU9VD6jqmygdnAuJ507qdC+4lJAF4H5nrD3rGqsJPE0r2svkcXfcUblExCo1z/VQDajuhN3iOui43z55R/Oyp6Wmv6kTs2/8iMFt4vB1nfoLDDfjSgVAoxhEQ1QaqhPVWr7g8KFItMWcgEynFFRnm8AQjvGWfFgstfOjQDadIl8Qr3BHjMvPOUqnrpnSNb35ips9f0qukVhzcWOKEgVEZJc4w3OKRennA+ADyla7nXdeNGajzL5usylpO/8UGk7ZUdM9bSvSztbsdDZEsPKnctlwFCjWUMFqO0cST5e9gIKH1DRtySZfdR6j76HJrrbckJOFpt9nXD1qk5cYex8f565i5yXl5c6fLjjdYpbpCYLJVM3iL5p02axkSoIAqhA6wMDTwMUEYDy6d4FtxQtmzKxM+GBgGETiCRR0bvWSNCgQWi/D3Wg2f8SSzE2umhENgcx0Jdd8717RUHkAR8kWW9ecdKFMjuuLKSyyxKG7A3vWbtKR4yCQBHStT8Sl1LTHxvjt83NXAAYcV84Mp9sJWKe8jEjYdM0zbecVITm3aZ9fCy421HF+QZ+4rEByg/3CpWmePfdcqaYyzUPnMeYShYy1hw7deqXcfGtS+pIHWKpCSSqp6ucHBBRf03EoWhNSEXLJDdebHA8Iw6D+8bUFOsox0cTnB3C6rQSMoDc3Sna6JvtyMgMRTAOCSEM/oKwQhOX0mFEfaOk0lcxQXEIGNZfsLfwsaBxGy5lThlQGipz/ZkL7sMbUk6GLyABQOpm8+JaDj2HsdnilGucQdyyQNzy+FufW76jVy+a8GldYTvSnvmYIGETbmfKVe1L7jwk9Jq27OBWYSfS/lSwEQtvonxDvlB4lhljK84uDR9ikrGTO47PsncR8ZbHoR+7qAUeH5KoNQ2s7d+I3DXDPi4UZOmD4X+YQkUpbrtKICzA7l9RF8RXkgpeG9xgMdKC3x5nhOxsFwhS++F52kBxBpv8JIpJR2YSjq+Sg7jrcGC/DYvcm/CFnDkpM6wYUe7jw3fd1Bc77wB0F8EqTKseL85orf0nROUe+fkXGI/77Gpce5qNAZi5SGmNYIi6an0MkDp54f+reElmfv9+AR0CpbXDWJ535TUolawpCpDNQdeLSjmDoFx5TxPhc98U4pdTIX3FjPWcevhuNzfBV5E4dwTFztYtcRDqpR3G1qCnqjEnCrc7cjWUqwEnUlJcQlE8HZqKNFMgcZyza5iHdD7HpQHViB6kqESkHvBQp3I9Vr4pUto7ZSRkEt13rw8a88cTFAdxg0yVo8Iks8E7EtcbEtJ/kjWRs+6C2IiweHJT2z8vkVCbRBiZ7Q1ruZ7Akm80FhbioITSFyQrhFf2Bu5+8ZEy9qxEVwmRgRHVkWztt46EMt+IIDs2GemV+nCGJkS814Bb7MY70NA9ztRYiahsmRrDm0kXQoxATYt16o9GLa4b1h577x9bCAueMyIF/cr1ztvY0FB+SV0Vt+JOxQ3PhGW+EgusyeVccUbWI0x8btR+UxOWJhH0ZukZXDhxgfMUeqTj3oIxxXvlLbvRXIYfgjvudSMzL/I3K8ev/z+6x9gw4YNeATKl9R0zSdig12hGZmHHwlaS7haF0YbNuCZmAyu0Ovbs89iIVljIGlAacPGU42x0HwNK4n4V5tS/fi3//yP/7ZZsGHj+OOfAPB/8//+L2iPk/7P/PNPm1IDShs2nhUsp/m/HQD8O9RrY/6vTaO53jZsvMJYSiU78uMENaBA6D3Bps6A0oaNVxpUZ9MJyuQvS+fZevw/v4nSyUtt3/wAAAAASUVORK5CYII=" alt="Innovative University College"><div class="lang dark" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms">BM</button><button type="button" data-lang="en">EN</button></div></div>
+    <h1 data-i18n="login_h1">Dashboard Master</h1>
+    <p class="note" style="margin:0" data-i18n="login_note">Semakan penuh: rekod pelajar, SKPG, QR, e-mel, kehadiran, sijil, transkrip dan catatan.</p>
+    <div><label for="pin" data-i18n="lbl_pin">PIN master</label><input id="pin" type="password" autocomplete="off" required></div>
     <div class="err" id="lerr" hidden></div>
-    <button class="btn" id="lbtn" type="submit">Masuk</button>
+    <button class="btn" id="lbtn" type="submit" data-i18n="btn_login">Masuk</button>
   </form>
 </div>
 
@@ -103,39 +109,40 @@
       <a class="btn light" id="lMain" target="_blank" rel="noopener">Sheet CONVO 12</a>
       <a class="btn light" id="lSkpg" target="_blank" rel="noopener">Sheet SKPG</a>
       <a class="btn light" id="lLog" target="_blank" rel="noopener">Sheet LOG</a>
-      <button class="btn light" id="refresh" type="button">Muat semula</button>
-      <button class="btn light" id="logout" type="button">Log keluar</button>
+      <button class="btn light" id="refresh" type="button" data-i18n="btn_refresh">Muat semula</button>
+      <button class="btn light" id="logout" type="button" data-i18n="btn_logout">Log keluar</button>
+      <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms">BM</button><button type="button" data-lang="en">EN</button></div>
     </div>
   </header>
   <main>
-    <section class="stats" id="stats" aria-label="Ringkasan"></section>
+    <section class="stats" id="stats" data-i18n-aria="aria_stats" aria-label="Ringkasan"></section>
     <div class="grid">
       <section class="mainc">
-        <h2>Senarai graduan <span class="cnt" id="cnt"></span></h2>
+        <h2><span data-i18n="h_list">Senarai graduan</span> <span class="cnt" id="cnt"></span></h2>
         <div class="tools">
-          <input id="q" type="search" placeholder="Cari nama / no. pelajar / SEQ" aria-label="Cari">
-          <select id="f" aria-label="Tapis">
-            <option value="all">Semua graduan</option>
-            <option value="skpg1">SKPG disahkan</option>
-            <option value="skpg0">SKPG belum / tiada rekod</option>
-            <option value="ex1">Dikecualikan SKPG (CLP/YLP/SKM)</option>
-            <option value="qr1">QR sudah dikeluarkan</option>
-            <option value="qr0">QR belum dikeluarkan</option>
-            <option value="mail1">E-mel dihantar</option>
-            <option value="hadir1">Sudah hadir</option>
-            <option value="hadir0">Belum hadir</option>
-            <option value="sijil0">Sijil belum diambil</option>
-            <option value="transkrip0">Transkrip belum diambil</option>
-            <option value="cat1">Ada catatan</option>
+          <input id="q" type="search" data-i18n-ph="ph_q" placeholder="Cari nama / no. pelajar / SEQ" data-i18n-aria="aria_q" aria-label="Cari">
+          <select id="f" data-i18n-aria="aria_f" aria-label="Tapis">
+            <option value="all" data-i18n="fl_all">Semua graduan</option>
+            <option value="skpg1" data-i18n="fl_skpg1">SKPG disahkan</option>
+            <option value="skpg0" data-i18n="fl_skpg0">SKPG belum / tiada rekod</option>
+            <option value="ex1" data-i18n="fl_ex1">Dikecualikan SKPG (CLP/YLP/SKM)</option>
+            <option value="qr1" data-i18n="fl_qr1">QR sudah dikeluarkan</option>
+            <option value="qr0" data-i18n="fl_qr0">QR belum dikeluarkan</option>
+            <option value="mail1" data-i18n="fl_mail1">E-mel dihantar</option>
+            <option value="hadir1" data-i18n="fl_hadir1">Sudah hadir</option>
+            <option value="hadir0" data-i18n="fl_hadir0">Belum hadir</option>
+            <option value="sijil0" data-i18n="fl_sijil0">Sijil belum diambil</option>
+            <option value="transkrip0" data-i18n="fl_transkrip0">Transkrip belum diambil</option>
+            <option value="cat1" data-i18n="fl_cat1">Ada catatan</option>
           </select>
           <select id="tabf" aria-label="Tab"></select>
-          <button class="btn ghost" id="csv" type="button">Eksport CSV</button>
+          <button class="btn ghost" id="csv" type="button" data-i18n="btn_csv">Eksport CSV</button>
         </div>
         <div class="tblwrap">
           <table>
             <thead><tr>
-              <th data-s="seq">SEQ</th><th data-s="nama">Nama</th><th data-s="no">No. pelajar</th><th data-s="skpg">SKPG</th>
-              <th data-s="qr">QR</th><th data-s="emel">E-mel</th><th data-s="hadir">Hadir</th><th data-s="sijil">Sijil</th><th data-s="transkrip">Transkrip</th><th data-s="catatan">Catatan</th>
+              <th data-s="seq">SEQ</th><th data-s="nama" data-i18n="th_nama">Nama</th><th data-s="no" data-i18n="th_no">No. pelajar</th><th data-s="skpg">SKPG</th>
+              <th data-s="qr">QR</th><th data-s="emel" data-i18n="th_emel">E-mel</th><th data-s="hadir" data-i18n="th_hadir">Hadir</th><th data-s="sijil" data-i18n="th_sijil">Sijil</th><th data-s="transkrip" data-i18n="th_transkrip">Transkrip</th><th data-s="catatan" data-i18n="th_catatan">Catatan</th>
             </tr></thead>
             <tbody id="tb"></tbody>
           </table>
@@ -143,10 +150,10 @@
         <p class="note" id="tnote"></p>
       </section>
       <aside class="side">
-        <section class="panel"><h2>Amaran data <span class="cnt" id="icnt"></span></h2><div class="scroll" id="issues"></div></section>
-        <section class="panel"><h2>Aktiviti terkini</h2><div class="scroll" id="recent"></div></section>
-        <section class="panel"><h2>Link sistem</h2><div id="links" class="links"></div><p class="note">Staf boleh imbas QR ini dengan kamera telefon untuk buka link tanpa salah taip.</p></section>
-        <section class="panel"><h2>Tab sheet CONVO 12</h2><div class="tabs" id="tabs"></div><p class="note" id="quota"></p></section>
+        <section class="panel"><h2><span data-i18n="h_issues">Amaran data</span> <span class="cnt" id="icnt"></span></h2><div class="scroll" id="issues"></div></section>
+        <section class="panel"><h2 data-i18n="h_recent">Aktiviti terkini</h2><div class="scroll" id="recent"></div></section>
+        <section class="panel"><h2 data-i18n="h_links">Link sistem</h2><div id="links" class="links"></div><p class="note" data-i18n="links_note">Staf boleh imbas QR ini dengan kamera telefon untuk buka link tanpa salah taip.</p></section>
+        <section class="panel"><h2 data-i18n="h_tabs">Tab sheet CONVO 12</h2><div class="tabs" id="tabs"></div><p class="note" id="quota"></p></section>
       </aside>
     </div>
   </main>
@@ -1418,6 +1425,256 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
 (function(){
 'use strict';
 const $ = id => document.getElementById(id);
+const I18N = {
+ "ms": {
+  "doc_title": "Dashboard Master · Konvokesyen IUC",
+  "event": "Konvokesyen IUC ke-12",
+  "login_h1": "Dashboard Master",
+  "login_note": "Semakan penuh: rekod pelajar, SKPG, QR, e-mel, kehadiran, sijil, transkrip dan catatan.",
+  "lbl_pin": "PIN master",
+  "btn_login": "Masuk",
+  "loading_data": "Memuat data…",
+  "btn_refresh": "Muat semula",
+  "btn_logout": "Log keluar",
+  "title_x": "Dashboard Master · {e}",
+  "loading": "Memuat…",
+  "updated": "Dikemas kini {time} · auto setiap 30 saat",
+  "locale": "ms-MY",
+  "aria_stats": "Ringkasan",
+  "h_list": "Senarai graduan",
+  "ph_q": "Cari nama / no. pelajar / SEQ",
+  "aria_q": "Cari",
+  "aria_f": "Tapis",
+  "fl_all": "Semua graduan",
+  "fl_skpg1": "SKPG disahkan",
+  "fl_skpg0": "SKPG belum / tiada rekod",
+  "fl_ex1": "Dikecualikan SKPG (CLP/YLP/SKM)",
+  "fl_qr1": "QR sudah dikeluarkan",
+  "fl_qr0": "QR belum dikeluarkan",
+  "fl_mail1": "E-mel dihantar",
+  "fl_hadir1": "Sudah hadir",
+  "fl_hadir0": "Belum hadir",
+  "fl_sijil0": "Sijil belum diambil",
+  "fl_transkrip0": "Transkrip belum diambil",
+  "fl_cat1": "Ada catatan",
+  "all_tabs": "Semua tab",
+  "btn_csv": "Eksport CSV",
+  "th_nama": "Nama",
+  "th_no": "No. pelajar",
+  "th_emel": "E-mel",
+  "th_hadir": "Hadir",
+  "th_sijil": "Sijil",
+  "th_transkrip": "Transkrip",
+  "th_catatan": "Catatan",
+  "h_issues": "Amaran data",
+  "h_recent": "Aktiviti terkini",
+  "h_links": "Link sistem",
+  "h_tabs": "Tab sheet CONVO 12",
+  "links_note": "Staf boleh imbas QR ini dengan kamera telefon untuk buka link tanpa salah taip.",
+  "s_total": "Jumlah graduan",
+  "s_total_sub": "Dibaca dari sheet CONVO 12",
+  "s_skpg": "SKPG lulus",
+  "s_skpg_sub": "{a} dikecualikan (CLP/YLP/SKM) · {b} tiada rekod",
+  "s_qr": "QR dikeluarkan",
+  "s_qr_sub": "Pelajar yang dah semak & dapat QR",
+  "s_mail": "E-mel dihantar",
+  "f_hadir": "Kehadiran",
+  "f_sijil": "Sijil",
+  "f_transkrip": "Transkrip",
+  "f_catatan": "Catatan",
+  "sk_ok": "Lengkap",
+  "sk_none": "Tiada rekod",
+  "sk_ex": "Dikecualikan",
+  "qr_ok": "Dikeluarkan",
+  "qr_tried": "Semak {n}×, tiada QR",
+  "qr_no": "Belum semak",
+  "mail_ok": "Dihantar",
+  "no_rows": "Tiada graduan untuk tapisan ini.",
+  "tnote": "Klik tajuk lajur untuk susun. Masa & meja di bawah tanda ✓ ialah imbasan terakhir.",
+  "no_issues": "Tiada masalah data dijumpai. ✓",
+  "no_scans": "Belum ada imbasan.",
+  "act_tick": "TICK",
+  "act_undo": "BATAL",
+  "tab_n": "{n} graduan",
+  "tab_ignored": "diabaikan",
+  "quota": "Baki kuota e-mel hari ini: {n}",
+  "lk_student": "Pelajar",
+  "lk_staff": "Staf (PIN staf)",
+  "lk_master": "Master (PIN master)",
+  "copy_link": "Salin link",
+  "copied": "Disalin ✓",
+  "no_app": "Isi CONFIG.APP_URL dalam Code.gs untuk papar link.",
+  "csv_h": "SEQ|Nama|No. Pelajar|Tab|SKPG|QR dikeluarkan|E-mel|Kehadiran|Masa hadir|Sijil|Transkrip|Catatan",
+  "yes": "YA"
+ },
+ "en": {
+  "doc_title": "Master Dashboard · IUC Convocation",
+  "event": "IUC 12th Convocation",
+  "login_h1": "Master Dashboard",
+  "login_note": "Full overview: student records, SKPG, QR, email, attendance, certificates, transcripts and notes.",
+  "lbl_pin": "Master PIN",
+  "btn_login": "Sign in",
+  "loading_data": "Loading data…",
+  "btn_refresh": "Refresh",
+  "btn_logout": "Sign out",
+  "title_x": "Master Dashboard · {e}",
+  "loading": "Loading…",
+  "updated": "Updated {time} · auto every 30 seconds",
+  "locale": "en-GB",
+  "aria_stats": "Summary",
+  "h_list": "Graduate list",
+  "ph_q": "Search name / student no. / SEQ",
+  "aria_q": "Search",
+  "aria_f": "Filter",
+  "fl_all": "All graduates",
+  "fl_skpg1": "SKPG verified",
+  "fl_skpg0": "SKPG not verified / no record",
+  "fl_ex1": "SKPG exempt (CLP/YLP/SKM)",
+  "fl_qr1": "QR issued",
+  "fl_qr0": "QR not issued",
+  "fl_mail1": "Email sent",
+  "fl_hadir1": "Attended",
+  "fl_hadir0": "Not attended",
+  "fl_sijil0": "Certificate not collected",
+  "fl_transkrip0": "Transcript not collected",
+  "fl_cat1": "Has notes",
+  "all_tabs": "All tabs",
+  "btn_csv": "Export CSV",
+  "th_nama": "Name",
+  "th_no": "Student no.",
+  "th_emel": "Email",
+  "th_hadir": "Attended",
+  "th_sijil": "Certificate",
+  "th_transkrip": "Transcript",
+  "th_catatan": "Notes",
+  "h_issues": "Data warnings",
+  "h_recent": "Recent activity",
+  "h_links": "System links",
+  "h_tabs": "CONVO 12 sheet tabs",
+  "links_note": "Staff can scan these QR codes with a phone camera to open the links without typing errors.",
+  "s_total": "Total graduates",
+  "s_total_sub": "Read from the CONVO 12 sheet",
+  "s_skpg": "SKPG passed",
+  "s_skpg_sub": "{a} exempt (CLP/YLP/SKM) · {b} no record",
+  "s_qr": "QR issued",
+  "s_qr_sub": "Students who checked & received a QR",
+  "s_mail": "Emails sent",
+  "f_hadir": "Attendance",
+  "f_sijil": "Certificate",
+  "f_transkrip": "Transcript",
+  "f_catatan": "Notes",
+  "sk_ok": "Complete",
+  "sk_none": "No record",
+  "sk_ex": "Exempt",
+  "qr_ok": "Issued",
+  "qr_tried": "Checked {n}×, no QR",
+  "qr_no": "Not checked",
+  "mail_ok": "Sent",
+  "no_rows": "No graduates match this filter.",
+  "tnote": "Click a column header to sort. The time & desk under ✓ show the latest scan.",
+  "no_issues": "No data problems found. ✓",
+  "no_scans": "No scans yet.",
+  "act_tick": "TICK",
+  "act_undo": "UNDO",
+  "tab_n": "{n} graduates",
+  "tab_ignored": "ignored",
+  "quota": "Email quota left today: {n}",
+  "lk_student": "Students",
+  "lk_staff": "Staff (staff PIN)",
+  "lk_master": "Master (master PIN)",
+  "copy_link": "Copy link",
+  "copied": "Copied ✓",
+  "no_app": "Set CONFIG.APP_URL in Code.gs to show the links.",
+  "csv_h": "SEQ|Name|Student No.|Tab|SKPG|QR issued|Email|Attendance|Attendance time|Certificate|Transcript|Notes",
+  "yes": "YES"
+ }
+};
+/* ---------- Bahasa / Language (BM | EN) ---------- */
+const LANG_KEY = 'iuc_lang';
+let LANG = 'ms';
+try { const v = localStorage.getItem(LANG_KEY); if (v === 'en' || v === 'ms') LANG = v; } catch(e){}
+function t(k, v){
+  let s = (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : (I18N.ms[k] != null ? I18N.ms[k] : k);
+  if (v) Object.keys(v).forEach(n => { s = s.split('{' + n + '}').join(String(v[n])); });
+  return s;
+}
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.getAttribute('data-i18n-alt')); });
+  document.querySelectorAll('.lang button').forEach(b => { const on = b.getAttribute('data-lang') === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  try { document.title = t('doc_title'); } catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  LANG = b.getAttribute('data-lang') === 'en' ? 'en' : 'ms';
+  try { localStorage.setItem(LANG_KEY, LANG); } catch(e){}
+  applyLang();
+  if (typeof onLang === 'function') onLang();
+}));
+// Mesej daripada pelayan (Apps Script) dalam BM -> EN
+const SRV_EN = [
+  [/^Sila isi nama penuh dan nombor pelajar/, 'Please enter your full name and student number.'],
+  [/^Rekod tidak dijumpai dalam pangkalan data IUC/, 'Record not found in the IUC database. Please check your name and student number, or visit the help counter.'],
+  [/^Rekod tidak dijumpai/, 'Record not found.'],
+  [/^E-mel dimatikan/, 'Email sending is turned off.'],
+  [/^Alamat e-mel tidak sah/, 'Invalid email address.'],
+  [/^Rekod SKPG belum disahkan/, 'Your SKPG record has not been verified yet.'],
+  [/^Had penghantaran e-mel/, 'Email limit reached. Please save the pass from this screen.'],
+  [/^Kuota e-mel harian penuh/, 'The daily email quota is full. Please save the pass from this screen.'],
+  [/^Gambar pas tidak sah/, 'Invalid pass image.'],
+  [/^QR telah dihantar ke (.*)$/, m => 'QR code sent to ' + m[1]],
+  [/^PIN master salah/, 'Wrong master PIN.'],
+  [/^PIN salah/, 'Wrong PIN.'],
+  [/^Lajur tidak dibenarkan/, 'Column not allowed.'],
+  [/^Sistem sibuk/, 'System busy. It will retry automatically.'],
+  [/^Pelajar tidak dijumpai/, 'Student not found.'],
+  [/^Ralat pelayan: (.*)$/, m => 'Server error: ' + m[1]],
+  [/^Gagal memuat/, 'Failed to load.'],
+  [/^Gagal log masuk/, 'Sign-in failed.'],
+  [/^API_URL belum ditetapkan/, 'API_URL is not set in config.js.'],
+  [/^Jawapan pelayan tidak sah/, 'Invalid server response. Check API_URL and the deployment access (Anyone).'],
+  [/^Halaman mesti dibuka melalui link Apps Script/, 'This page must be opened through the Apps Script link.']
+];
+function srv(m){
+  m = String(m == null ? '' : m);
+  if (LANG !== 'en') return m;
+  for (let i = 0; i < SRV_EN.length; i++) { const x = m.match(SRV_EN[i][0]); if (x) return typeof SRV_EN[i][1] === 'function' ? SRV_EN[i][1](x) : SRV_EN[i][1]; }
+  return m;
+}
+
+const LINK_STAF = 'staf.html', LINK_MASTER = 'master.html';
+function appBase(d){ return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, ''); }
+const evName = d => LANG === 'en' ? t('event') : ((d && d.event) || t('event'));
+// Status SKPG (data dari pelayan dalam BM) -> label ikut bahasa
+function skLabel(s){
+  s = String(s || '');
+  if (LANG !== 'en') return s;
+  return s.replace('BELUM LENGKAP', 'NOT COMPLETE').replace('LENGKAP', 'COMPLETE').replace('TIADA REKOD', 'NO RECORD').replace('KOSONG', 'EMPTY').replace('(SLIP BELUM)', '(SLIP PENDING)');
+}
+// Mesej amaran data (dari pelayan dalam BM) -> EN
+function issueMsg(m){
+  m = String(m || '');
+  if (LANG !== 'en') return m;
+  const D = '\\s+[\\u2014\\u2013-]\\s+';                     // sempang: — / – / -
+  return m.replace(/^NOMBOR PELAJAR (.*) berulang \((.*)\)$/, 'STUDENT NUMBER $1 is duplicated ($2)')
+    .replace(/^SEQ (.*) berulang dalam tab (.*)$/, 'SEQ $1 is duplicated in tab $2')
+    .replace(/^Tab "(.*)" tidak dapat dibaca: (.*)$/, 'Tab "$1" could not be read: $2')
+    .replace(new RegExp(D + 'tiada NOMBOR PELAJAR \\(tidak boleh semak QR\\)'), ' — no STUDENT NUMBER (cannot check QR)')
+    .replace(new RegExp(D + 'tiada dalam sheet rekod SKPG \\(ID & nama tidak sepadan\\)'), ' — not in the SKPG record sheet (ID & name do not match)')
+    .replace(new RegExp(D + 'tiada NAMA$'), ' — no NAME').replace(new RegExp(D + 'tiada SEQ$'), ' — no SEQ')
+    .replace(/ baris /g, ' row ');
+}
+// Label meja dalam data log (disimpan dalam BM) -> paparan ikut bahasa
+function stafLabel(x){
+  x = String(x == null ? '' : x);
+  if (LANG !== 'en') return x;
+  return x.replace(/\u00b7 Kehadiran$/, '\u00b7 Attendance').replace(/\u00b7 Sijil$/, '\u00b7 Certificate').replace(/\u00b7 Transkrip$/, '\u00b7 Transcript').replace(/\u00b7 Semua$/, '\u00b7 All')
+          .replace(/^Kehadiran$/, 'Attendance').replace(/^Sijil$/, 'Certificate').replace(/^Transkrip$/, 'Transcript').replace(/^Semua$/, 'All');
+}
+const ACT = { hadir: 'f_hadir', sijil: 'f_sijil', transkrip: 'f_transkrip', catatan: 'f_catatan' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const D = { pin: '', data: null, sort: 'seq', dir: 1, timer: null };
@@ -1433,46 +1690,54 @@ function api(params){
 }
 
 $('lf').addEventListener('submit', async e => {
-  e.preventDefault(); $('lerr').hidden = true; $('lbtn').disabled = true; $('lbtn').innerHTML = '<span class="spin"></span> Memuat data…';
+  e.preventDefault(); $('lerr').hidden = true; $('lbtn').disabled = true; $('lbtn').innerHTML = '<span class="spin"></span> ' + esc(t('loading_data'));
   try { D.pin = $('pin').value.trim(); await load(); try { sessionStorage.setItem('iuc_master', D.pin); } catch(x){}
     $('vLogin').hidden = true; $('vApp').hidden = false; D.timer = setInterval(() => load().catch(e => alertBar(e.message)), 30000); }
-  catch (err) { $('lerr').textContent = err.message; $('lerr').hidden = false; }
-  finally { $('lbtn').disabled = false; $('lbtn').textContent = 'Masuk'; }
+  catch (err) { $('lerr').textContent = srv(err.message); $('lerr').hidden = false; }
+  finally { $('lbtn').disabled = false; $('lbtn').textContent = t('btn_login'); }
 });
 $('logout').onclick = () => { try { sessionStorage.removeItem('iuc_master'); } catch(x){} location.reload(); };
 $('refresh').onclick = () => load().catch(e => alertBar(e.message));
-function alertBar(m){ $('upd').textContent = '⚠ ' + m; }
+function alertBar(m){ $('upd').textContent = '⚠ ' + srv(m); }
 
 async function load(){
-  $('upd').textContent = 'Memuat…';
+  $('upd').textContent = t('loading');
   const d = await api({ action: 'master', pin: D.pin });
   if (!d.ok) throw new Error(d.msg || 'Gagal memuat');
   D.data = d;
-  $('evName').textContent = 'Dashboard Master · ' + d.event;
   $('lMain').href = d.links.main; $('lSkpg').href = d.links.skpg; $('lLog').href = d.links.log;
-  const t = new Date(d.ts); $('upd').textContent = 'Dikemas kini ' + t.toLocaleTimeString('ms-MY') + ' · auto setiap 30 saat';
+  paintTop(); paintTabs();
+  renderStats(); renderSide(); renderTable(); renderLinks(appBase(d));
+}
+function paintTop(){
+  const d = D.data; if (!d) return;
+  $('evName').textContent = t('title_x', { e: evName(d) });
+  let tm = ''; try { tm = new Date(d.ts).toLocaleTimeString(t('locale')); } catch(e){ tm = new Date(d.ts).toLocaleTimeString(); }
+  $('upd').textContent = t('updated', { time: tm });
+}
+function paintTabs(){
+  const d = D.data; if (!d) return;
   const tabs = Array.from(new Set(d.rows.map(r => r.tab)));
   const cur = $('tabf').value;
-  $('tabf').innerHTML = '<option value="">Semua tab</option>' + tabs.map(x => '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>').join('');
+  $('tabf').innerHTML = '<option value="">' + esc(t('all_tabs')) + '</option>' + tabs.map(x => '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>').join('');
   $('tabf').hidden = tabs.length < 2;
-  renderStats(); renderSide(); renderTable(); renderLinks(location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, ''));
 }
 
 const okS = r => r.skpg === 'LENGKAP' || r.skpg.indexOf('DIKECUALIKAN') === 0;
 function renderStats(){
   const R = D.data.rows, N = R.length, c = fn => R.filter(fn).length;
   const s = [
-    ['Jumlah graduan', N, null, 'Dibaca dari sheet CONVO 12'],
-    ['SKPG lulus', c(r => okS(r)), N, c(r => r.skpg.indexOf('DIKECUALIKAN') === 0) + ' dikecualikan (CLP/YLP/SKM) · ' + c(r => r.skpg === 'TIADA REKOD') + ' tiada rekod'],
-    ['QR dikeluarkan', c(r => r.qr), N, 'Pelajar yang dah semak & dapat QR'],
-    ['E-mel dihantar', c(r => r.emel), N, ''],
-    ['Kehadiran', c(r => r.hadir), N, '', 'g'],
-    ['Sijil', c(r => r.sijil), N, '', 'g'],
-    ['Transkrip', c(r => r.transkrip), N, '', 'g']
+    [t('s_total'), N, null, t('s_total_sub')],
+    [t('s_skpg'), c(r => okS(r)), N, t('s_skpg_sub', { a: c(r => r.skpg.indexOf('DIKECUALIKAN') === 0), b: c(r => r.skpg === 'TIADA REKOD') })],
+    [t('s_qr'), c(r => r.qr), N, t('s_qr_sub')],
+    [t('s_mail'), c(r => r.emel), N, ''],
+    [t('f_hadir'), c(r => r.hadir), N, '', 'g'],
+    [t('f_sijil'), c(r => r.sijil), N, '', 'g'],
+    [t('f_transkrip'), c(r => r.transkrip), N, '', 'g']
   ];
   $('stats').innerHTML = s.map(([l, n, of, sub, cls]) => {
     const p = of ? Math.round(n * 100 / (of || 1)) : 100;
-    return '<div class="stat ' + (cls || '') + '"><small>' + l + '</small><b>' + n + (of != null ? ' <span>/ ' + of + ' · ' + p + '%</span>' : '') + '</b>' +
+    return '<div class="stat ' + (cls || '') + '"><small>' + esc(l) + '</small><b>' + n + (of != null ? ' <span>/ ' + of + ' · ' + p + '%</span>' : '') + '</b>' +
       (of != null ? '<div class="bar"><i style="width:' + p + '%"></i></div>' : '') + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</div>';
   }).join('');
 }
@@ -1499,18 +1764,18 @@ function filtered(){
   R.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * dir; });
   return R;
 }
-function tk(on, l){ return '<span class="tick' + (on ? ' y' : '') + '">' + (on ? '✓' : '–') + '</span>' + (on && l && l.masa ? '<span class="small">' + esc(String(l.masa).split(' ')[1] || l.masa).slice(0, 5) + (l.staf ? ' · ' + esc(String(l.staf).split('·').pop().trim()) : '') + '</span>' : ''); }
+function tk(on, l){ return '<span class="tick' + (on ? ' y' : '') + '">' + (on ? '✓' : '–') + '</span>' + (on && l && l.masa ? '<span class="small">' + esc(String(l.masa).split(' ')[1] || l.masa).slice(0, 5) + (l.staf ? ' · ' + esc(stafLabel(String(l.staf).split('·').pop().trim())) : '') + '</span>' : ''); }
 function renderTable(){
   const R = filtered();
   $('cnt').textContent = R.length + ' / ' + D.data.rows.length;
   $('tb').innerHTML = R.map(r => {
-    const sk = r.skpg.indexOf('DIKECUALIKAN') === 0 ? '<span class="pill p-ok">' + esc(r.skpg.replace('DIKECUALIKAN', 'Dikecualikan')) + '</span>' : r.skpg === 'LENGKAP' ? '<span class="pill p-ok">Lengkap</span>' : r.skpg === 'TIADA REKOD' ? '<span class="pill p-no">Tiada rekod</span>' : '<span class="pill p-mid">' + esc(r.skpg) + '</span>';
-    const qr = r.qr ? '<span class="pill p-ok">Dikeluarkan</span><span class="small">' + esc(r.qr) + '</span>' : (r.semak ? '<span class="pill p-mid">Semak ' + r.semak + '×, tiada QR</span>' : '<span class="pill p-grey">Belum semak</span>');
-    const em = r.emel ? '<span class="pill p-ok">Dihantar</span><span class="small">' + esc(r.emel.emel) + '</span>' : '<span class="pill p-grey">–</span>';
+    const sk = r.skpg.indexOf('DIKECUALIKAN') === 0 ? '<span class="pill p-ok">' + esc(r.skpg.replace('DIKECUALIKAN', t('sk_ex'))) + '</span>' : r.skpg === 'LENGKAP' ? '<span class="pill p-ok">' + esc(t('sk_ok')) + '</span>' : r.skpg === 'TIADA REKOD' ? '<span class="pill p-no">' + esc(t('sk_none')) + '</span>' : '<span class="pill p-mid">' + esc(skLabel(r.skpg)) + '</span>';
+    const qr = r.qr ? '<span class="pill p-ok">' + esc(t('qr_ok')) + '</span><span class="small">' + esc(r.qr) + '</span>' : (r.semak ? '<span class="pill p-mid">' + esc(t('qr_tried', { n: r.semak })) + '</span>' : '<span class="pill p-grey">' + esc(t('qr_no')) + '</span>');
+    const em = r.emel ? '<span class="pill p-ok">' + esc(t('mail_ok')) + '</span><span class="small">' + esc(r.emel.emel) + '</span>' : '<span class="pill p-grey">–</span>';
     return '<tr><td class="seq">' + esc(r.seq) + '</td><td class="nm">' + esc(r.nama) + (D.tabsN > 1 ? '<span class="small">' + esc(r.tab) + '</span>' : '') + '</td><td>' + esc(r.no) + '</td><td>' + sk + '</td><td>' + qr + '</td><td>' + em +
       '</td><td>' + tk(r.hadir, r.log.hadir) + '</td><td>' + tk(r.sijil, r.log.sijil) + '</td><td>' + tk(r.transkrip, r.log.transkrip) + '</td><td>' + esc(r.catatan) + '</td></tr>';
-  }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">Tiada graduan untuk tapisan ini.</td></tr>';
-  $('tnote').textContent = 'Klik tajuk lajur untuk susun. Masa & meja di bawah tanda ✓ ialah imbasan terakhir.';
+  }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">' + esc(t('no_rows')) + '</td></tr>';
+  $('tnote').textContent = t('tnote');
 }
 document.querySelectorAll('th[data-s]').forEach(th => th.onclick = () => { const k = th.dataset.s; D.dir = D.sort === k ? -D.dir : 1; D.sort = k; renderTable(); });
 $('q').oninput = renderTable; $('f').onchange = renderTable; $('tabf').onchange = renderTable;
@@ -1518,22 +1783,23 @@ $('q').oninput = renderTable; $('f').onchange = renderTable; $('tabf').onchange 
 function renderSide(){
   const d = D.data; D.tabsN = d.tabs.filter(t => t.used).length;
   $('icnt').textContent = d.issues.length;
-  $('issues').innerHTML = d.issues.length ? d.issues.slice(0, 200).map(i => '<div class="issue' + (/pendua|tiada_no/.test(i.type) ? ' bad' : '') + '">' + esc(i.msg) + '</div>').join('')
-    : '<div class="issue" style="background:var(--okbg);color:var(--okink)">Tiada masalah data dijumpai. ✓</div>';
-  $('recent').innerHTML = d.recent.length ? d.recent.map(a => '<div class="act"><b>' + esc(a.seq) + '</b><span>' + esc(a.nama) + '<span class="small">' + esc(a.urusan) + ' · ' + esc(a.tindakan) + ' · ' + esc(a.staf) + '</span></span><small>' + esc(String(a.masa).split(' ')[1] || a.masa) + '</small></div>').join('')
-    : '<p class="note">Belum ada imbasan.</p>';
-  $('tabs').innerHTML = d.tabs.map(t => '<div><span>' + esc(t.name) + '</span><span class="pill ' + (t.used ? 'p-ok' : 'p-grey') + '">' + (t.used ? t.count + ' graduan' : 'diabaikan') + '</span></div>').join('');
-  $('quota').textContent = 'Baki kuota e-mel hari ini: ' + d.emailQuota;
+  $('issues').innerHTML = d.issues.length ? d.issues.slice(0, 200).map(i => '<div class="issue' + (/pendua|tiada_no/.test(i.type) ? ' bad' : '') + '">' + esc(issueMsg(i.msg)) + '</div>').join('')
+    : '<div class="issue" style="background:var(--okbg);color:var(--okink)">' + esc(t('no_issues')) + '</div>';
+  $('recent').innerHTML = d.recent.length ? d.recent.map(a => '<div class="act"><b>' + esc(a.seq) + '</b><span>' + esc(a.nama) + '<span class="small">' + esc(ACT[a.urusan] ? t(ACT[a.urusan]) : a.urusan) + ' · ' + esc(a.tindakan === 'TICK' ? t('act_tick') : a.tindakan === 'BATAL' ? t('act_undo') : a.tindakan) + ' · ' + esc(stafLabel(a.staf)) + '</span></span><small>' + esc(String(a.masa).split(' ')[1] || a.masa) + '</small></div>').join('')
+    : '<p class="note">' + esc(t('no_scans')) + '</p>';
+  $('tabs').innerHTML = d.tabs.map(tb => '<div><span>' + esc(tb.name) + '</span><span class="pill ' + (tb.used ? 'p-ok' : 'p-grey') + '">' + esc(tb.used ? t('tab_n', { n: tb.count }) : t('tab_ignored')) + '</span></div>').join('');
+  $('quota').textContent = t('quota', { n: d.emailQuota });
 }
 
 function renderLinks(app){
   const box = $('links');
-  if (!app) { box.innerHTML = '<p class="note">Isi CONFIG.APP_URL dalam Code.gs untuk papar link.</p>'; return; }
-  if (box.dataset.app === app) return;                       // tidak perlu lukis semula
-  box.dataset.app = app;
-  const L = [['Pelajar', app], ['Staf (PIN staf)', app + 'staf.html'], ['Master (PIN master)', app + 'master.html']];
+  D.app = app;
+  if (!app) { box.innerHTML = '<p class="note">' + esc(t('no_app')) + '</p>'; return; }
+  if (box.dataset.app === app + '|' + LANG) return;          // tidak perlu lukis semula
+  box.dataset.app = app + '|' + LANG;
+  const L = [[t('lk_student'), app], [t('lk_staff'), app + LINK_STAF], [t('lk_master'), app + LINK_MASTER]];
   box.innerHTML = L.map((l, i) => '<div class="lk"><canvas id="lq' + i + '" width="336" height="336" role="img" aria-label="QR ' + esc(l[0]) + '"></canvas><div class="t"><b>' + esc(l[0]) +
-    '</b><input readonly id="li' + i + '" value="' + esc(l[1]) + '" aria-label="Link ' + esc(l[0]) + '"><button class="btn ghost" type="button" data-c="' + i + '">Salin link</button></div></div>').join('');
+    '</b><input readonly id="li' + i + '" value="' + esc(l[1]) + '" aria-label="Link ' + esc(l[0]) + '"><button class="btn ghost" type="button" data-c="' + i + '">' + esc(t('copy_link')) + '</button></div></div>').join('');
   L.forEach((l, i) => { try { drawQR($('lq' + i), l[1]); } catch(e){} });
   box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => copyText($('li' + b.dataset.c), b));
 }
@@ -1543,18 +1809,26 @@ function drawQR(canvas, text){
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(off + c * cell, off + r * cell, cell, cell);
 }
 function copyText(input, btn){
-  const done = () => { const t = btn.textContent; btn.textContent = 'Disalin ✓'; setTimeout(() => btn.textContent = t, 1500); };
+  const done = () => { const old = btn.textContent; btn.textContent = t('copied'); setTimeout(() => btn.textContent = old, 1500); };
   const fallback = () => { try { input.focus(); input.select(); input.setSelectionRange(0, 9999); if (document.execCommand('copy')) done(); } catch(e){} };
   try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(done, fallback); else fallback(); } catch(e){ fallback(); }
 }
 
 $('csv').onclick = () => {
-  const R = filtered(), H = ['SEQ','Nama','No. Pelajar','Tab','SKPG','QR dikeluarkan','E-mel','Kehadiran','Masa hadir','Sijil','Transkrip','Catatan'];
+  const R = filtered(), H = t('csv_h').split('|'), Y = t('yes');
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = [H.map(q).join(',')].concat(R.map(r => [r.seq, r.nama, r.no, r.tab, r.skpg, r.qr, r.emel ? r.emel.emel : '', r.hadir ? 'YA' : '', r.log.hadir ? r.log.hadir.masa : '', r.sijil ? 'YA' : '', r.transkrip ? 'YA' : '', r.catatan].map(q).join(',')));
+  const lines = [H.map(q).join(',')].concat(R.map(r => [r.seq, r.nama, r.no, r.tab, r.skpg, r.qr, r.emel ? r.emel.emel : '', r.hadir ? Y : '', r.log.hadir ? r.log.hadir.masa : '', r.sijil ? Y : '', r.transkrip ? Y : '', r.catatan].map(q).join(',')));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' }));
   a.download = 'IUC-CC12-master.csv'; a.target = '_blank'; a.click();
 };
+
+/* ---------- tukar bahasa: lukis semula bahagian dinamik ---------- */
+function onLang(){
+  if (!D.data) return;
+  paintTop(); paintTabs(); renderStats(); renderSide(); renderTable();
+  if (D.app != null) renderLinks(D.app);
+}
+applyLang();
 
 try { const p = sessionStorage.getItem('iuc_master'); if (p) { $('pin').value = p; $('lf').requestSubmit(); } } catch(x){}
 })();
