@@ -1322,7 +1322,22 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   .r span:last-child{font-weight:700;text-align:right}
   .pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--okbg);color:#11643A}
   .mail{color:#E5D8F2;font-size:13px;text-align:center;line-height:1.5;margin:0}
+  .mform{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px}
+  .mform .mail{text-align:left;word-break:break-word}
+  .mform .mail:empty{display:none}
+  .mform label{color:#fff;margin:0;font-size:14px}
+  .mrow{display:flex;gap:6px;background:#fff;border-radius:12px;padding:4px}
+  .mrow:focus-within{outline:3px solid var(--gold);outline-offset:1px}
+  .mrow input{border:0;height:48px;padding:0 10px;flex:1;min-width:0}
+  .mrow input:focus{outline:none}
+  .mrow .btn{width:auto;height:48px;padding:0 18px;font-size:15px;border-radius:10px;flex-shrink:0}
   .herotop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .rq{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #EEE6F6}
+  .rq.first{border-top:0;padding-top:4px}
+  .rqb{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+  .rqb b{font-size:15px;line-height:1.35}
+  .rqb .d{font-size:14px;line-height:1.5;color:var(--muted)}
+  .btn.sm{height:46px;font-size:14px;width:auto;align-self:flex-start;padding:0 16px;margin-top:2px}
   .lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);flex-shrink:0}
   .lang button{border:0;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;min-width:44px;height:36px;padding:0 10px;border-radius:999px;cursor:pointer}
   .lang button.on{background:#fff;color:var(--pu)}
@@ -1338,7 +1353,7 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
     <div class="herotop"><img src="data:image/png;base64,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" alt="Innovative University College"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms">BM</button><button type="button" data-lang="en">EN</button></div></div>
     <span class="ev" id="evName">Konvokesyen IUC</span>
     <h1 data-i18n="h1">Semakan SEQ &amp; QR Pendaftaran</h1>
-    <p data-i18n="intro">Masukkan maklumat anda. QR hanya diberi selepas rekod SKPG berjaya disahkan.</p>
+    <p data-i18n="intro">Masukkan maklumat anda. QR hanya diberi selepas pendaftaran Master CC12 dan slip SKPG anda disahkan.</p>
   </div>
   <form class="card" id="form" autocomplete="on" novalidate action="javascript:void(0)" onsubmit="return false">
     <div><label for="nama" data-i18n="lbl_nama">Nama penuh</label><input id="nama" data-i18n-ph="ph_nama" placeholder="Seperti dalam rekod IUC" required autocomplete="name"></div>
@@ -1351,37 +1366,38 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   <div class="flow">
     <span class="lbl" data-i18n="flow_lbl">ALIRAN</span>
     <div class="step"><div class="num">1</div><span data-i18n="flow1">Sistem semak rekod anda dalam pangkalan data IUC.</span></div>
-    <div class="step"><div class="num">2</div><span data-i18n="flow2">Sistem semak rekod penghantaran SKPG anda.</span></div>
+    <div class="step"><div class="num">2</div><span data-i18n="flow2">Sistem semak pendaftaran Master CC12 dan slip SKPG anda.</span></div>
     <div class="step"><div class="num">3</div><span data-i18n="flow3">Jika disahkan: SEQ dipaparkan, QR dijana dan dihantar ke e-mel.</span></div>
     <div class="step"><div class="num">4</div><span data-i18n="flow4">Hari konvokesyen: QR yang sama untuk Kehadiran, Sijil dan Transkrip.</span></div>
   </div>
 </div>
 
-<!-- 4a. REKOD SKPG BELUM ADA -->
+<!-- 4a. PENDAFTARAN / SKPG BELUM LENGKAP -->
 <div class="wrap" id="vSkpg" hidden>
   <div class="page">
     <div class="top"><button class="back" data-back data-i18n-aria="back" aria-label="Kembali"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b style="font-size:14px" data-i18n="skpg_top">Semakan SKPG</b><div class="lang dark" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms">BM</button><button type="button" data-lang="en">EN</button></div></div>
     <div class="panel">
       <div style="display:flex;gap:12px;align-items:center">
         <div class="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-        <div><div style="font-size:18px;font-weight:800" data-i18n="skpg_h">Rekod SKPG belum ada</div><div style="font-size:13px;color:var(--bad);font-weight:700" data-i18n="skpg_sub">QR belum boleh dikeluarkan</div></div>
+        <div><div style="font-size:18px;font-weight:800" data-i18n="skpg_h">Pendaftaran &amp; SKPG belum lengkap</div><div style="font-size:13px;color:var(--bad);font-weight:700" data-i18n="skpg_sub">QR belum boleh dikeluarkan</div></div>
       </div>
-      <p style="margin:0;font-size:14px;line-height:1.55"><span data-i18n="hi">Hai</span> <b id="sNama"></b> (<span id="sNo"></span>). <span data-i18n="skpg_p">Rekod penghantaran SKPG anda belum disahkan. Sila lengkapkan SKPG terlebih dahulu.</span></p>
-      <a class="btn" id="sLink" href="#" target="_blank" rel="noopener"><span data-i18n="skpg_btn">Klik portal rasmi SKPG</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-      <div class="link" id="sUrl"></div>
+      <p style="margin:0;font-size:14px;line-height:1.55"><span data-i18n="hi">Hai</span> <b id="sNama"></b> (<span id="sNo"></span>). <span data-i18n="skpg_p">Rekod anda belum disahkan. Sila lengkapkan 3 langkah di bawah.</span></p>
     </div>
     <div class="panel">
       <span style="font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em" data-i18n="steps_lbl">LANGKAH</span>
-      <div class="step"><div class="num">1</div><span data-i18n="s1">Klik portal rasmi SKPG.</span></div>
-      <div class="step"><div class="num">2</div><span data-i18n="s2">Isi SKPG hingga selesai.</span></div>
-      <div class="step"><div class="num">3</div><span data-i18n="s3">Tunggu rekod dikemas kini oleh urus setia.</span></div>
-      <div class="step"><div class="num">4</div><span data-i18n="s4">Kembali ke sini dan tekan "Refresh &amp; Semak Semula".</span></div>
+      <div class="rq first"><div class="num">1</div><div class="rqb"><b data-i18n="r1_t">Pendaftaran Master CC12</b><span class="d" data-i18n="r1_d">Lengkapkan maklumat pendaftaran konvokesyen anda.</span>
+        <a class="btn sm" id="regLink1" href="https://iuc-cc12-registration.ustazhelmi362.chatgpt.site/" target="_blank" rel="noopener"><span data-i18n="r1_b">Buka pendaftaran Master CC12</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+      <div class="rq"><div class="num">2</div><div class="rqb"><b data-i18n="r2_t">Pengisian SKPG</b><span class="d" data-i18n="r2_d">Lengkapkan kaji selidik SKPG di portal rasmi KPT.</span>
+        <a class="btn sm" id="sLink" href="https://graduan.mohe.gov.my/SKPG26/LogMasuk.aspx" target="_blank" rel="noopener"><span data-i18n="r2_b">Buka portal rasmi SKPG</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+      <div class="rq"><div class="num">3</div><div class="rqb"><b data-i18n="r3_t">Muat Naik Slip SKPG</b><span class="d" data-i18n="r3_d">Selepas selesai SKPG, muat turun slip pengesahan dan muat naik slip tersebut ke dalam sistem Master CC12.</span>
+        <a class="btn sm" id="regLink3" href="https://iuc-cc12-registration.ustazhelmi362.chatgpt.site/" target="_blank" rel="noopener"><span data-i18n="r3_b">Muat naik slip di Master CC12</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+      <p class="hint" data-i18n="r_after">Selepas slip anda disahkan oleh urus setia, kembali ke sini dan tekan "Refresh &amp; Semak Semula".</p>
     </div>
     <div class="err" id="sErr" hidden></div>
     <button class="btn gold" id="recheck"><span id="recheckTxt" data-i18n="btn_recheck">Refresh &amp; Semak Semula</span></button>
   </div>
 </div>
+
 
 <!-- 4b. REKOD DISAHKAN: SEQ + QR -->
 <div class="pass-bg" id="vPass" hidden>
@@ -1401,7 +1417,11 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
         <div class="r"><span>SKPG</span><span><span class="pill" id="pSkpg">Disahkan</span></span></div>
       </div>
     </div>
-    <p class="mail" id="mailStat"></p>
+    <form class="mform" id="mailForm" novalidate action="javascript:void(0)" onsubmit="return false">
+      <p class="mail" id="mailStat" aria-live="polite"></p>
+      <label for="emel2" data-i18n="mail_other_lbl">Hantar QR ke e-mel lain</label>
+      <div class="mrow"><input id="emel2" type="email" inputmode="email" autocomplete="email" data-i18n-ph="ph_emel" placeholder="nama@email.com"><button class="btn" id="mailSend" type="submit"><span data-i18n="btn_send">Hantar</span></button></div>
+    </form>
     <button class="btn gold" id="save" style="height:52px;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="btn_save">Simpan pas ke telefon</span></button>
     <p class="mail" data-i18n="bright">Naikkan kecerahan skrin semasa diimbas di meja pendaftaran.</p>
     <button class="btn ghost" id="other" type="button" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" data-i18n="btn_other">Bukan anda? Semak pelajar lain</button>
@@ -1425,7 +1445,7 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   "doc_title": "Semakan SEQ & QR — Konvokesyen IUC",
   "event": "Konvokesyen IUC ke-12",
   "h1": "Semakan SEQ & QR Pendaftaran",
-  "intro": "Masukkan maklumat anda. QR hanya diberi selepas rekod SKPG berjaya disahkan.",
+  "intro": "Masukkan maklumat anda. QR hanya diberi selepas pendaftaran Master CC12 dan slip SKPG anda disahkan.",
   "lbl_nama": "Nama penuh",
   "ph_nama": "Seperti dalam rekod IUC",
   "lbl_no": "Nombor pelajar",
@@ -1436,21 +1456,16 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   "hint": "QR akan dipaparkan di skrin dan dihantar ke e-mel anda.",
   "flow_lbl": "ALIRAN",
   "flow1": "Sistem semak rekod anda dalam pangkalan data IUC.",
-  "flow2": "Sistem semak rekod penghantaran SKPG anda.",
+  "flow2": "Sistem semak pendaftaran Master CC12 dan slip SKPG anda.",
   "flow3": "Jika disahkan: SEQ dipaparkan, QR dijana dan dihantar ke e-mel.",
   "flow4": "Hari konvokesyen: QR yang sama untuk Kehadiran, Sijil dan Transkrip.",
   "back": "Kembali",
   "skpg_top": "Semakan SKPG",
-  "skpg_h": "Rekod SKPG belum ada",
+  "skpg_h": "Pendaftaran & SKPG belum lengkap",
   "skpg_sub": "QR belum boleh dikeluarkan",
   "hi": "Hai",
-  "skpg_p": "Rekod penghantaran SKPG anda belum disahkan. Sila lengkapkan SKPG terlebih dahulu.",
-  "skpg_btn": "Klik portal rasmi SKPG",
+  "skpg_p": "Rekod anda belum disahkan. Sila lengkapkan 3 langkah di bawah.",
   "steps_lbl": "LANGKAH",
-  "s1": "Klik portal rasmi SKPG.",
-  "s2": "Isi SKPG hingga selesai.",
-  "s3": "Tunggu rekod dikemas kini oleh urus setia.",
-  "s4": "Kembali ke sini dan tekan \"Refresh & Semak Semula\".",
   "btn_recheck": "Refresh & Semak Semula",
   "pass_head": "PAS PENDAFTARAN",
   "seq_lbl": "SEQ NUMBER",
@@ -1473,20 +1488,32 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   "btn_dl": "Muat turun",
   "btn_close": "Tutup",
   "err_notfound": "Rekod tidak dijumpai.",
-  "err_skpg_again": "Rekod SKPG masih belum dikemas kini. Sila cuba lagi kemudian.",
+  "err_skpg_again": "Rekod anda masih belum disahkan. Pastikan 3 langkah di atas selesai, kemudian cuba lagi selepas slip anda disahkan.",
   "err_net": "Tidak dapat sambung ke pelayan. Semak internet dan cuba lagi.",
   "err_fill": "Sila isi nama penuh dan nombor pelajar.",
   "err_email": "Sila isi alamat e-mel yang sah.",
   "mail_sending": "Menghantar QR ke {email}…",
   "mail_sent": "QR telah dihantar ke {email}",
   "mail_fail": "E-mel tidak dapat dihantar sekarang. Sila simpan pas dari skrin ini.",
-  "pass_uses": "Kehadiran · Sijil · Transkrip"
+  "mail_other_lbl": "Hantar QR ke e-mel lain",
+  "btn_send": "Hantar",
+  "pass_uses": "Kehadiran · Sijil · Transkrip",
+  "r1_t": "Pendaftaran Master CC12",
+  "r1_d": "Lengkapkan maklumat pendaftaran konvokesyen anda.",
+  "r1_b": "Buka pendaftaran Master CC12",
+  "r2_t": "Pengisian SKPG",
+  "r2_d": "Lengkapkan kaji selidik SKPG di portal rasmi KPT.",
+  "r2_b": "Buka portal rasmi SKPG",
+  "r3_t": "Muat Naik Slip SKPG",
+  "r3_d": "Selepas selesai SKPG, muat turun slip pengesahan dan muat naik slip tersebut ke dalam sistem Master CC12.",
+  "r3_b": "Muat naik slip di Master CC12",
+  "r_after": "Selepas slip anda disahkan oleh urus setia, kembali ke sini dan tekan \"Refresh & Semak Semula\"."
  },
  "en": {
   "doc_title": "SEQ & QR Check — IUC Convocation",
   "event": "IUC 12th Convocation",
   "h1": "SEQ & Registration QR Check",
-  "intro": "Enter your details. Your QR code is issued only after your SKPG (Graduate Tracer Study) record is verified.",
+  "intro": "Enter your details. Your QR code is issued only after your Master CC12 registration and SKPG (Graduate Tracer Study) slip are verified.",
   "lbl_nama": "Full name",
   "ph_nama": "As in IUC records",
   "lbl_no": "Student number",
@@ -1497,21 +1524,16 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   "hint": "Your QR code will be shown on screen and sent to your email.",
   "flow_lbl": "HOW IT WORKS",
   "flow1": "The system checks your record in the IUC database.",
-  "flow2": "The system checks your SKPG submission record.",
+  "flow2": "The system checks your Master CC12 registration and SKPG slip.",
   "flow3": "If verified: your SEQ is shown, and your QR code is generated and emailed to you.",
   "flow4": "On convocation day: the same QR code is used for Attendance, Certificate and Transcript.",
   "back": "Back",
   "skpg_top": "SKPG Check",
-  "skpg_h": "SKPG record not found",
+  "skpg_h": "Registration & SKPG not complete",
   "skpg_sub": "Your QR code cannot be issued yet",
   "hi": "Hi",
-  "skpg_p": "Your SKPG (Graduate Tracer Study) submission has not been verified yet. Please complete the SKPG first.",
-  "skpg_btn": "Open the official SKPG portal",
+  "skpg_p": "Your record has not been verified yet. Please complete the 3 steps below.",
   "steps_lbl": "STEPS",
-  "s1": "Open the official SKPG portal.",
-  "s2": "Complete the SKPG survey to the end.",
-  "s3": "Wait for the secretariat to update your record.",
-  "s4": "Come back here and tap \"Refresh & Check Again\".",
   "btn_recheck": "Refresh & Check Again",
   "pass_head": "REGISTRATION PASS",
   "seq_lbl": "SEQ NUMBER",
@@ -1534,14 +1556,26 @@ window.IUCQR=function(text,level){var Q=M.index,L=M.QRErrorCorrectLevel;var q=ne
   "btn_dl": "Download",
   "btn_close": "Close",
   "err_notfound": "Record not found.",
-  "err_skpg_again": "Your SKPG record has not been updated yet. Please try again later.",
+  "err_skpg_again": "Your record has not been verified yet. Make sure the 3 steps above are done, then try again after your slip is verified.",
   "err_net": "Cannot connect to the server. Check your internet connection and try again.",
   "err_fill": "Please enter your full name and student number.",
   "err_email": "Please enter a valid email address.",
   "mail_sending": "Sending your QR code to {email}…",
   "mail_sent": "QR code sent to {email}",
   "mail_fail": "The email could not be sent right now. Please save the pass from this screen.",
-  "pass_uses": "Attendance · Certificate · Transcript"
+  "mail_other_lbl": "Send the QR code to another email",
+  "btn_send": "Send",
+  "pass_uses": "Attendance · Certificate · Transcript",
+  "r1_t": "Master CC12 Registration",
+  "r1_d": "Complete your convocation registration details.",
+  "r1_b": "Open Master CC12 registration",
+  "r2_t": "Complete the SKPG",
+  "r2_d": "Complete the SKPG (Graduate Tracer Study) survey on the official Ministry of Higher Education portal.",
+  "r2_b": "Open the official SKPG portal",
+  "r3_t": "Upload the SKPG Slip",
+  "r3_d": "After completing the SKPG, download the confirmation slip and upload it to the Master CC12 system.",
+  "r3_b": "Upload slip in Master CC12",
+  "r_after": "Once your slip is verified by the secretariat, come back here and tap \"Refresh & Check Again\"."
  }
 };
 /* ---------- Bahasa / Language (BM | EN) ---------- */
@@ -1577,6 +1611,7 @@ const SRV_EN = [
   [/^E-mel dimatikan/, 'Email sending is turned off.'],
   [/^Alamat e-mel tidak sah/, 'Invalid email address.'],
   [/^Rekod SKPG belum disahkan/, 'Your SKPG record has not been verified yet.'],
+  [/^QR sudah dihantar ke e-mel ini/, 'The QR code has already been sent to this email. Please check your inbox/spam folder, or use another email.'],
   [/^Had penghantaran e-mel/, 'Email limit reached. Please save the pass from this screen.'],
   [/^Kuota e-mel harian penuh/, 'The daily email quota is full. Please save the pass from this screen.'],
   [/^Gambar pas tidak sah/, 'Invalid pass image.'],
@@ -1601,10 +1636,13 @@ function srv(m){
 }
 
   const evName = () => LANG === 'en' ? t('event') : (C.EVENT_NAME || t('event'));
+  // Link langkah SKPG (boleh ditukar dalam config.js: REG_URL, SKPG_URL)
+  const REG_URL = C.REG_URL || 'https://iuc-cc12-registration.ustazhelmi362.chatgpt.site/', SKPG_URL = C.SKPG_URL || 'https://graduan.mohe.gov.my/SKPG26/LogMasuk.aspx';
+  $('regLink1').href = REG_URL; $('regLink3').href = REG_URL; $('sLink').href = SKPG_URL;
   const VIEWS = ['vForm','vSkpg','vPass'];
   const show = v => { VIEWS.forEach(x => $(x).hidden = x !== v); window.scrollTo(0,0); };
   $('evName').textContent = evName();
-  let last = null, CUR = null, MAIL = { st: '', email: '', msg: '' }, logoImg = new Image(); logoImg.src = 'data:image/png;base64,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';
+  let last = null, CUR = null, MAIL = { st: '', email: '', msg: '', sent: [] }, logoImg = new Image(); logoImg.src = 'data:image/png;base64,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';
 
   function api(params){
   var C = window.APP_CONFIG || {};
@@ -1629,14 +1667,16 @@ function srv(m){
       last = input;
       if (!d.skpg) {
         $('sNama').textContent = d.nama; $('sNo').textContent = d.no;
-        $('sLink').href = d.skpgUrl; $('sUrl').textContent = d.skpgUrl.replace(/^https?:\/\//, '');
+        $('sLink').href = d.skpgUrl || SKPG_URL;
         if (again) { errEl.textContent = t('err_skpg_again'); errEl.hidden = false; }
         show('vSkpg'); return;
       }
       d.emel = input.emel;
+      // kekalkan senarai e-mel yang pernah menerima QR (pelajar yang sama)
+      try { const old = JSON.parse(localStorage.getItem('iuc_pass') || 'null'); if (old && normNo(old.no) === normNo(d.no) && mailedList(old).length) d.mailedTo = mailedList(old); } catch(e){}
       try { localStorage.setItem('iuc_pass', JSON.stringify(d)); } catch(e){}
       renderPass(d);
-      if (d.email) sendEmail(d, input);
+      if (d.email) sendEmail(d, input.emel);
     } catch (e) {
       errEl.textContent = t('err_net'); errEl.hidden = false;
       console.error(e);
@@ -1652,7 +1692,8 @@ function srv(m){
 
   function renderPass(d, keepMail){
     CUR = d;
-    if (!keepMail) MAIL = d.mailed ? { st: 'sent', email: d.emel || '', msg: '' } : { st: '', email: '', msg: '' };
+    if (!keepMail) { MAIL = { st: '', email: '', msg: '', sent: mailedList(d) }; $('emel2').value = ''; }
+    $('mailForm').hidden = !d.email;
     $('pSeq').textContent = d.seq || '-';
     $('pEvent').textContent = evName().toUpperCase();
     $('pNama').textContent = d.nama; $('pNo').textContent = d.no;
@@ -1665,23 +1706,44 @@ function srv(m){
     show('vPass');
   }
 
+  // Senarai e-mel yang telah menerima QR (satu pelajar boleh guna beberapa e-mel)
+  function mailedList(d){ return Array.isArray(d.mailedTo) ? d.mailedTo.slice() : (d.mailed && d.emel ? [d.emel] : []); }
+  function normNo(s){ return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function paintMail(){
-    const st = $('mailStat');
-    if (MAIL.st === 'sending') st.innerHTML = '<span class="spin" style="width:14px;height:14px;border-width:2px"></span> ' + escapeHtml(t('mail_sending', { email: MAIL.email }));
-    else if (MAIL.st === 'sent') st.textContent = '✓ ' + t('mail_sent', { email: MAIL.email });
-    else if (MAIL.st === 'fail') st.textContent = MAIL.msg ? srv(MAIL.msg) : t('mail_fail');
-    else st.textContent = '';
+    const lines = [];
+    if (MAIL.sent.length) lines.push(escapeHtml('✓ ' + t('mail_sent', { email: MAIL.sent.join(', ') })));
+    if (MAIL.st === 'sending') lines.push('<span class="spin" style="width:14px;height:14px;border-width:2px"></span> ' + escapeHtml(t('mail_sending', { email: MAIL.email })));
+    else if (MAIL.st === 'fail') lines.push(escapeHtml(MAIL.msg ? srv(MAIL.msg) : t('mail_fail')));
+    else if (MAIL.st === 'invalid') lines.push(escapeHtml(t('err_email')));
+    $('mailStat').innerHTML = lines.join('<br>');
+    $('mailSend').disabled = MAIL.st === 'sending';
   }
-  async function sendEmail(d, input){
-    MAIL = { st: 'sending', email: input.emel, msg: '' }; paintMail();
+  async function sendEmail(d, emel){
+    MAIL.st = 'sending'; MAIL.email = emel; MAIL.msg = ''; paintMail();
+    let ok = false, msg = '';
     try {
       try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch(e){}
-      const r = await api({ action: 'email', nama: input.nama, no: input.no, emel: input.emel, png: passPng(d), lang: LANG });
-      if (r && r.ok) { MAIL = { st: 'sent', email: input.emel, msg: '' }; d.mailed = true; try { localStorage.setItem('iuc_pass', JSON.stringify(d)); } catch(e){} }
-      else MAIL = { st: 'fail', email: input.emel, msg: (r && r.msg) || '' };
-    } catch (e) { MAIL = { st: 'fail', email: input.emel, msg: '' }; }
-    if (CUR === d) paintMail();
+      const r = await api({ action: 'email', nama: d.nama, no: d.no, emel: emel, png: passPng(d), lang: LANG });
+      ok = !!(r && r.ok); msg = (r && r.msg) || '';
+    } catch (e) { msg = ''; }
+    if (ok) {
+      const list = mailedList(d);
+      if (!list.some(x => x.toLowerCase() === emel.toLowerCase())) list.push(emel);
+      d.mailed = true; d.mailedTo = list;
+      if (CUR === d) try { localStorage.setItem('iuc_pass', JSON.stringify(d)); } catch(e){}
+    }
+    if (CUR === d) { MAIL = { st: ok ? '' : 'fail', email: emel, msg: ok ? '' : msg, sent: mailedList(d) }; paintMail(); }
+    return ok;
   }
+  // Hantar QR ke e-mel lain (boleh berulang: e-mel peribadi, e-mel ibu bapa, dll.)
+  $('mailForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!CUR || MAIL.st === 'sending') return;
+    const em = $('emel2').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { MAIL.st = 'invalid'; paintMail(); $('emel2').focus(); return; }
+    const d = CUR;
+    sendEmail(d, em).then(ok => { if (ok && CUR === d) $('emel2').value = ''; });
+  });
 
   // Gambar pas (PNG) untuk simpan & e-mel
   function passPng(d){
@@ -1717,7 +1779,8 @@ function srv(m){
   $('recheck').addEventListener('click', () => last && check(last, true));
   $('other').addEventListener('click', () => {
     try { localStorage.removeItem('iuc_pass'); } catch(e){}
-    ['nama','no','emel'].forEach(id => $(id).value = ''); $('err').hidden = true; last = null; show('vForm');
+    CUR = null; MAIL = { st: '', email: '', msg: '', sent: [] };
+    ['nama','no','emel','emel2'].forEach(id => $(id).value = ''); $('err').hidden = true; last = null; show('vForm');
   });
   document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show('vForm')));
 

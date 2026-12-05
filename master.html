@@ -120,7 +120,7 @@
       <section class="mainc">
         <h2><span data-i18n="h_list">Senarai graduan</span> <span class="cnt" id="cnt"></span></h2>
         <div class="tools">
-          <input id="q" type="search" data-i18n-ph="ph_q" placeholder="Cari nama / no. pelajar / SEQ" data-i18n-aria="aria_q" aria-label="Cari">
+          <input id="q" type="search" data-i18n-ph="ph_q" placeholder="Cari nama / no. pelajar / SEQ / e-mel" data-i18n-aria="aria_q" aria-label="Cari">
           <select id="f" data-i18n-aria="aria_f" aria-label="Tapis">
             <option value="all" data-i18n="fl_all">Semua graduan</option>
             <option value="skpg1" data-i18n="fl_skpg1">SKPG disahkan</option>
@@ -1442,7 +1442,7 @@ const I18N = {
   "locale": "ms-MY",
   "aria_stats": "Ringkasan",
   "h_list": "Senarai graduan",
-  "ph_q": "Cari nama / no. pelajar / SEQ",
+  "ph_q": "Cari nama / no. pelajar / SEQ / e-mel",
   "aria_q": "Cari",
   "aria_f": "Tapis",
   "fl_all": "Semua graduan",
@@ -1523,7 +1523,7 @@ const I18N = {
   "locale": "en-GB",
   "aria_stats": "Summary",
   "h_list": "Graduate list",
-  "ph_q": "Search name / student no. / SEQ",
+  "ph_q": "Search name / student no. / SEQ / email",
   "aria_q": "Search",
   "aria_f": "Filter",
   "fl_all": "All graduates",
@@ -1746,7 +1746,7 @@ function filtered(){
   const f = $('f').value, q = $('q').value.trim(), qn = norm(q), qu = q.toUpperCase(), tab = $('tabf').value;
   let R = D.data.rows.filter(r => {
     if (tab && r.tab !== tab) return false;
-    if (q && !(norm(r.no).indexOf(qn) >= 0 || (qn && norm(r.seq) === qn) || r.nama.toUpperCase().indexOf(qu) >= 0)) return false;
+    if (q && !(norm(r.no).indexOf(qn) >= 0 || (qn && norm(r.seq) === qn) || r.nama.toUpperCase().indexOf(qu) >= 0 || (q.indexOf('@') >= 0 && mailsOf(r).some(x => x.toUpperCase().indexOf(qu) >= 0)))) return false;
     switch (f) {
       case 'skpg1': return okS(r);
       case 'skpg0': return !okS(r);
@@ -1764,6 +1764,8 @@ function filtered(){
   R.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * dir; });
   return R;
 }
+// Semua e-mel yang menerima QR pelajar ini (seorang pelajar boleh guna beberapa e-mel)
+function mailsOf(r){ return !r.emel ? [] : (r.emel.all && r.emel.all.length ? r.emel.all : (r.emel.emel ? [r.emel.emel] : [])); }
 function tk(on, l){ return '<span class="tick' + (on ? ' y' : '') + '">' + (on ? '✓' : '–') + '</span>' + (on && l && l.masa ? '<span class="small">' + esc(String(l.masa).split(' ')[1] || l.masa).slice(0, 5) + (l.staf ? ' · ' + esc(stafLabel(String(l.staf).split('·').pop().trim())) : '') + '</span>' : ''); }
 function renderTable(){
   const R = filtered();
@@ -1771,7 +1773,7 @@ function renderTable(){
   $('tb').innerHTML = R.map(r => {
     const sk = r.skpg.indexOf('DIKECUALIKAN') === 0 ? '<span class="pill p-ok">' + esc(r.skpg.replace('DIKECUALIKAN', t('sk_ex'))) + '</span>' : r.skpg === 'LENGKAP' ? '<span class="pill p-ok">' + esc(t('sk_ok')) + '</span>' : r.skpg === 'TIADA REKOD' ? '<span class="pill p-no">' + esc(t('sk_none')) + '</span>' : '<span class="pill p-mid">' + esc(skLabel(r.skpg)) + '</span>';
     const qr = r.qr ? '<span class="pill p-ok">' + esc(t('qr_ok')) + '</span><span class="small">' + esc(r.qr) + '</span>' : (r.semak ? '<span class="pill p-mid">' + esc(t('qr_tried', { n: r.semak })) + '</span>' : '<span class="pill p-grey">' + esc(t('qr_no')) + '</span>');
-    const em = r.emel ? '<span class="pill p-ok">' + esc(t('mail_ok')) + '</span><span class="small">' + esc(r.emel.emel) + '</span>' : '<span class="pill p-grey">–</span>';
+    const em = r.emel ? '<span class="pill p-ok">' + esc(t('mail_ok')) + (r.emel.n > 1 ? ' ×' + r.emel.n : '') + '</span>' + mailsOf(r).map(x => '<span class="small">' + esc(x) + '</span>').join('') : '<span class="pill p-grey">–</span>';
     return '<tr><td class="seq">' + esc(r.seq) + '</td><td class="nm">' + esc(r.nama) + (D.tabsN > 1 ? '<span class="small">' + esc(r.tab) + '</span>' : '') + '</td><td>' + esc(r.no) + '</td><td>' + sk + '</td><td>' + qr + '</td><td>' + em +
       '</td><td>' + tk(r.hadir, r.log.hadir) + '</td><td>' + tk(r.sijil, r.log.sijil) + '</td><td>' + tk(r.transkrip, r.log.transkrip) + '</td><td>' + esc(r.catatan) + '</td></tr>';
   }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">' + esc(t('no_rows')) + '</td></tr>';
@@ -1817,7 +1819,7 @@ function copyText(input, btn){
 $('csv').onclick = () => {
   const R = filtered(), H = t('csv_h').split('|'), Y = t('yes');
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = [H.map(q).join(',')].concat(R.map(r => [r.seq, r.nama, r.no, r.tab, r.skpg, r.qr, r.emel ? r.emel.emel : '', r.hadir ? Y : '', r.log.hadir ? r.log.hadir.masa : '', r.sijil ? Y : '', r.transkrip ? Y : '', r.catatan].map(q).join(',')));
+  const lines = [H.map(q).join(',')].concat(R.map(r => [r.seq, r.nama, r.no, r.tab, r.skpg, r.qr, mailsOf(r).join('; '), r.hadir ? Y : '', r.log.hadir ? r.log.hadir.masa : '', r.sijil ? Y : '', r.transkrip ? Y : '', r.catatan].map(q).join(',')));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' }));
   a.download = 'IUC-CC12-master.csv'; a.target = '_blank'; a.click();
 };
