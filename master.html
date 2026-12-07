@@ -1501,6 +1501,9 @@ const I18N = {
   "lk_student": "Pelajar",
   "lk_staff": "Staf (PIN staf)",
   "lk_master": "Master (PIN master)",
+  "lk_stage": "Kawalan pentas (PIN staf)",
+  "lk_scanner": "Pengimbas pentas: telefon staf (PIN staf)",
+  "lk_screen": "Skrin nama graduan (projektor/TV)",
   "copy_link": "Salin link",
   "copied": "Disalin ✓",
   "no_app": "Isi CONFIG.APP_URL dalam Code.gs untuk papar link.",
@@ -1582,6 +1585,9 @@ const I18N = {
   "lk_student": "Students",
   "lk_staff": "Staff (staff PIN)",
   "lk_master": "Master (master PIN)",
+  "lk_stage": "Stage control (staff PIN)",
+  "lk_scanner": "Stage scanner: staff phone (staff PIN)",
+  "lk_screen": "Graduate name screen (projector/TV)",
   "copy_link": "Copy link",
   "copied": "Copied ✓",
   "no_app": "Set CONFIG.APP_URL in Code.gs to show the links.",
@@ -1645,7 +1651,7 @@ function srv(m){
   return m;
 }
 
-const LINK_STAF = 'staf.html', LINK_MASTER = 'master.html';
+const LINK_STAF = 'staf.html', LINK_MASTER = 'master.html', LINK_PENTAS = 'pentas.html', LINK_SKRIN = 'skrin.html', LINK_IMBAS = 'pentas.html?mod=imbas';
 function appBase(d){ return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, ''); }
 const evName = d => LANG === 'en' ? t('event') : ((d && d.event) || t('event'));
 // Status SKPG (data dari pelayan dalam BM) -> label ikut bahasa
@@ -1799,7 +1805,7 @@ function renderLinks(app){
   if (!app) { box.innerHTML = '<p class="note">' + esc(t('no_app')) + '</p>'; return; }
   if (box.dataset.app === app + '|' + LANG) return;          // tidak perlu lukis semula
   box.dataset.app = app + '|' + LANG;
-  const L = [[t('lk_student'), app], [t('lk_staff'), app + LINK_STAF], [t('lk_master'), app + LINK_MASTER]];
+  const L = [[t('lk_student'), app], [t('lk_staff'), app + LINK_STAF], [t('lk_master'), app + LINK_MASTER], [t('lk_stage'), app + LINK_PENTAS], [t('lk_scanner'), app + LINK_IMBAS], [t('lk_screen'), app + LINK_SKRIN]];
   box.innerHTML = L.map((l, i) => '<div class="lk"><canvas id="lq' + i + '" width="336" height="336" role="img" aria-label="QR ' + esc(l[0]) + '"></canvas><div class="t"><b>' + esc(l[0]) +
     '</b><input readonly id="li' + i + '" value="' + esc(l[1]) + '" aria-label="Link ' + esc(l[0]) + '"><button class="btn ghost" type="button" data-c="' + i + '">' + esc(t('copy_link')) + '</button></div></div>').join('');
   L.forEach((l, i) => { try { drawQR($('lq' + i), l[1]); } catch(e){} });

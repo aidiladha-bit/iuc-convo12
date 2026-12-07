@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1A0B2E">
+<meta name="robots" content="noindex">
+<title>Skrin Pentas · Konvokesyen IUC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<script src="config.js"></script>
+<style>
+  :root{--bg1:#170926;--bg2:#3A1460;--gold:#F5B700;--gold2:#FFD966;--soft:#D9C9EE;--dim:#A993C4;--line:rgba(255,255,255,.14)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:radial-gradient(120% 95% at 15% 0%,#4F1C85 0%,var(--bg2) 38%,var(--bg1) 100%);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body.idle{cursor:none}
+  .stage{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1.3fr) minmax(0,1fr);gap:2.6vh;padding:3.2vh 4vw 3.4vh}
+  .only .stage{grid-template-rows:auto minmax(0,1fr)}
+
+  /* kepala */
+  .top{display:flex;align-items:center;gap:2vw}
+  .top img{height:clamp(34px,6.4vh,84px);width:auto;display:block}
+  .ev{font-weight:700;font-size:clamp(15px,2.3vh,30px);color:var(--soft);letter-spacing:.01em}
+  .ev small{display:block;font-size:.72em;color:var(--dim);font-weight:500}
+  .clock{margin-left:auto;font-weight:800;font-size:clamp(18px,3.4vh,44px);color:var(--gold);font-variant-numeric:tabular-nums}
+
+  /* graduan di pentas */
+  .now{position:relative;border-radius:clamp(18px,3vh,40px);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid var(--line);
+       box-shadow:0 2vh 6vh rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);padding:4vh 4.5vw;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden}
+  .now::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:clamp(6px,.7vw,12px);border-radius:0 12px 12px 0;background:var(--gold)}
+  .lbl{font-weight:800;font-size:clamp(13px,2.2vh,28px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .lbl span{color:var(--dim);letter-spacing:.08em;font-weight:700}
+  .seq{display:inline-flex;align-items:center;gap:.5em;margin-top:2.2vh;font-weight:800;font-size:clamp(16px,3.6vh,46px);color:#2B1640;background:var(--gold);border-radius:999px;padding:.18em .8em;align-self:flex-start;font-variant-numeric:tabular-nums}
+  .name{margin:2vh 0 0;font-weight:800;line-height:1.06;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+  .prog{margin-top:2vh;font-weight:700;font-size:clamp(14px,3.2vh,42px);color:var(--soft);letter-spacing:.02em}
+  .rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(5vh)}to{opacity:1;transform:none}}
+  .idleCard{align-items:center;text-align:center}
+  .idleCard .name{font-size:clamp(28px,7vh,96px)}
+  .idleCard .prog{color:var(--dim)}
+
+  /* seterusnya */
+  .next{min-height:0;display:flex;flex-direction:column}
+  .nhead{display:flex;align-items:baseline;gap:1.2vw;margin-bottom:1.4vh}
+  .nhead .cnt{margin-left:auto;color:var(--dim);font-weight:700;font-size:clamp(12px,2vh,24px)}
+  .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1vh;overflow:hidden}
+  .list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.6vw;padding:1.15vh 1.6vw;border-radius:clamp(10px,1.6vh,20px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+  .list li:first-child{background:rgba(245,183,0,.12);border-color:rgba(245,183,0,.35)}
+  .list .s{font-weight:800;color:var(--gold);font-size:clamp(14px,2.8vh,36px);min-width:3.2ch;font-variant-numeric:tabular-nums}
+  .list .n{font-weight:800;font-size:clamp(14px,3.1vh,40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .list .p{font-weight:600;color:var(--dim);font-size:clamp(11px,2vh,26px);white-space:nowrap;max-width:28vw;overflow:hidden;text-overflow:ellipsis}
+  .list li.more{background:none;border:0;padding:.2vh 1.6vw;color:var(--dim);font-weight:700;font-size:clamp(12px,2.2vh,28px);display:block}
+  .list.shift li{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{transform:translateY(var(--rh,60px))}to{transform:none}}
+  .empty{color:var(--dim);font-weight:600;font-size:clamp(13px,2.4vh,30px);padding:1vh 0}
+
+  /* skrin tegak (TV menegak di tepi pentas) */
+  @media (orientation:portrait){
+    .stage{grid-template-rows:auto minmax(0,.9fr) minmax(0,1.4fr)}
+    .list .p{display:none}
+  }
+
+  /* penunjuk sambungan + kawalan (muncul bila tetikus bergerak) */
+  .dot{position:fixed;right:1.2vw;bottom:1.2vh;width:10px;height:10px;border-radius:50%;background:#22C55E;opacity:.35}
+  .dot.off{background:#EF4444;opacity:1;box-shadow:0 0 0 4px rgba(239,68,68,.25)}
+  .net{position:fixed;left:50%;bottom:1.5vh;transform:translateX(-50%);background:rgba(239,68,68,.92);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+  .ctl{position:fixed;top:1.4vh;right:1.4vw;display:flex;gap:8px;transition:opacity .25s}
+  body.idle .ctl{opacity:0;pointer-events:none}
+  .ctl button{height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(23,9,38,.75);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:0 16px;cursor:pointer}
+  .ctl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="top">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAABuCAYAAABBY1qRAAAbYklEQVR42u1d7ZXbuA7lzpkG0AJbUAtKCUoJnhLGJYxLGJcwKiEqISphWUJYgt+PSFk8hABBSrJlGzjHZ9+b2BJFkZf4uAD+uVwuzsTExGRlaZxzrXMOnHPBOdc75+K9PsyrvU8TRjrnnEeLO04LfrSpMVGsnfcJLDFwnqY1dHfyj2mUJgkB59yPaXFH9LfROfdmYGmSka8JLKkcJ7B8Ko0SkKbxKOAQlSbFrcYnSUTPgN/NWHkvSNzXK8Zh8ljmM7Yq/LSexsza4faIfzbTu5lODHDOnZmJ80gjGXYOkO30PP30kZ77gyyeNUBuq+cKzrnvleZOJP+dQTgafjyF+Ml87sga6CerIirWjvbvDweU4Jw7TJOHQZADys/pO6fpe3vzT8wA2SEg6BUO6nvSkk1MaoGyTayjJmN9zXuIapVh5wrTakA5A0pLzLKYMd9g0sLGaaKGHfi4KEC6B3MjzNKvfDgZ8D6PBOLGKZHz9N8Dutb50YFyNrMPiUkLmZMlIrBsp884beBrAyagZ2kZf0kOKO8JSMd7dZyb7EJmloMv2PP4tycEjOHelZDXjOp9QDQRCQxLtI9m+gTkExyvBJDdClpRvBPN6rzTxXmNIOBW97iXACa25mKlbxlWWOfjzl1Sar/7KwOQswbpF04mJAICFIjb6eTZAjAb99sh3Spf+lrf2YM2OV7R3G7QWpkj4wPSKDw6cD1ZE0Hx7hvkG5uv16PrzxZLQyLzEbl8xsr1g68JRNuaeaVBCBI2xLpyyvF4ZPkE9NuRMWHxWD0aMx5ryMQK5ms48q7odw7TNRr0PANxbTUkWh6RKwjPTSDBx0EBXHicOJouraNW8S75ublcLvOnuVwu75fL5edFL/9Ov3OJT4e+9wt9pGt9CNfTfuByubSXy+VzumaJfGSufbjch3wsnEPPzN2vaW7p9z8T7/fn9C6by+XypVhHB2E874m1M1/fT8+bW1vv09rQPH+D1o903V/TON6ncdA5/CLfneVTMYYP5rcf5Dma6W8/M2PF4z0wc/Gp3Kv033+g5wf03PQaBzQ3PxPX+jXhRm5/fzHjfE98f8aCnwVz89d95xuXAmRu48xA+YuZMEl+KiYrB2b/bgQw9wCU/65w2JQC5Q9mLD8K1tUvASw/md98oU2z1gHSVu6FH2RuQBh37h15YQ2/rzDW1FzAgmv9Qs8Dwnr4SABl6p3m3g8nXeK7/1Y8Cz2M3Mukkn64bYnUUMnRXEKSfVbpb+AbChlzR7tGPhj6VcgwMbRr5eD+i8Ry1/us3Avt9NuW0GRihnpTsoZHRF/ziTTBEknNRa3vNQr/PzLvcxBcDj7jkuDW/UDe5VcFFsA0rx94Xb0sBJW1CMhxJxSWe49653ig1xxH7bs7bHhfEHzvM0j6Bdf3BGhHARAaZq2CAKKY7nUQvheR3zBkAKFRHEi5eQgkQUFDOOeoa14Af25uIgleNhToGKAehbH+30HyuuHmX5K5sgSAnzlzZNhJpBESmtCAAhqSptkUpJPS6wfEcmiJwx4SrAsaWASG2TAg7XAOBHTMM8yBqxEBVsd8L/WcUgrgqADTwf1/8QkvaN4zKI0k2BIFy26m/sRpDDEBeqBQXAJDP5qfvy8AURpQ6wT6X0+CSnNwqmHAcnTODa8LKS9rUAiM2PxY2mRKCzoRAG9Qelzq3XvyfchcP0VmPkz3SOWn041Io6hAQCFFtRoEVwGOVo8MIKQAWzI9KRgMZL7cNM4jGSuO5n5kTNkhcd02AXBnpMUtWa8jM3++0CURyMHQMPf7nlgnI3qXHeMiGV4WamCW++t2RQnqd6jhHhNa7jhtslBgYXBaCZfx0QtmLyTMOWDGz/FRR6RZSamu0ntJ3VcaSyAA/n36vDnnviVAko43XkkpiQWHaCzwbTfCOsO/bQvXQ5jmLnCH3utCrXArjdK00TrNbW9zLvnIONOr5B1KfNGIwAEyQNkIGnpUmPxdZlNz42iJ9uwFH9wgKCkjow2DwidaurdhZZdMSqsElMWXe0+j0iURmOeCjG8WnHPwulIGgInulB0SZdC4Um85dwj+97BTszusZI3EymvEBSwJDWl/BuOcD5IDBOwj1JqWTrhXkyC4AzHPl2qGcYMDvmWCa9j3yaUdDwQEG4HRAEwJwSDM0SpAOVgR16K5ejNXRZXmsaXFw9XYzIFT7jAA8h2NP05jdtN7dCiwBDtgLkjvKwoY0jC+2oCeEzKaNihSp6ue56XSzxgmH8nRbVc6DR5w8z8TSEYlXWfJJoUN11lcAVBo5DwKJjoIkdpBoPd8FqTolox/C9Obw5LR8UE9rdntNgwsF/so50jXNUjN8QGBEkyjvPq717gwlrwvUB4UnD/Tk/xqrdU2R/U1B1VcYH5fy5d9ELRtL8xNXMCDBsVBF51z8bUQ9e+6ptwdaFgm1wdUru6iVwJlo3zfEfnjIEFBGRkgSUWrG4GYH0jXgUgoWX6HCoxEoWqFYNsolHZMgWrPFOhJPRsg07/P8SgjokgYQJqsuam0GRxbtxbIAWXWLCsY20iq7mBAiEJNyBI+4XHFwB5cyTIKjFbphSBOyocsralhCe/zhTG959Nv5mgNV46IWzT9MYMya/siYUG0PLe5PBPN1gYIxoIc53bS9kDhv4MMn7BfcU/FK8YXBqEmbqsMcEUhZqLRpD2XcfWSaIUwR2fflLXhHtm/9cwABw9wD82mlQo0SEU0GiFvXOp/PjK+Mk02Tu3BASsVrXZKX2esBMqgXCdSFlqf6TUOAvn/C30+8Zy9EtLqaUVwNI3QZA9FNjR/PzO+MEBdN3GGTpup3NNngDIoqCpcq+GYqdZ0SBDlO0E7hsrqOp4QtvuF+z4KQZ2SRIY5DbNlxg2EnwmJQuW4u8Pb7KPsSbVmV9ClDYR+GKbZmdT4KOMGYwBF9ZvzpEVwwNARYjJU+sJmDbZRFvqQtFJggL1D+9Jn6EMx0zOnEVIMgdB0wkLK1aDUfPvMuM8MrxQSLXglf/SfQ+m1gFib6oMNpImQiWl31+Qw1t4jMpvPC5SbXJ1EzC8OK/SSyWlNHIEdVmqpLGUdpVrYegVQap+5qXSV0Hf5scBfGXCdghdXXhT3A51a7ZMVyQV7VjUJWdNPqeZ3Je8DCjZKnDbGaWHm1bBST6Nc+uex0AKMFXPYXzk1NirnJSqb6x0rD90wm9wOBXO0APnpfjs5D6RBVLCAzNNwPkvcLLXpfyNDD6o100t/d5w2yVgwV6dCdkhOK9KkBo9oM0dFkghHG4oKrersdDzI3JzHhZ0bS0oJ4vfSF6yVPvUuXxXl7VtFy1oL5jweUJ4S5hTnpqHuF68Ag0iI0dI95nJtQIo95DZNTzIsQKCiUG1kIIRnSGz6YUG9gzPyeUZltJsDyxZZd1SJwUTrebwe3bNXmqAp/2FMdC+MqP5oLFgP1P/YEHCFjN/WZVpEcO8SP0fPlaP753K5SH1rOkVp/G/MQnkXfASah/te+dvPBe0EcqbXgXH4a02zb4bBdyne/d0LOuzM8oFEq96wgb8X7jzbzDN81VjS11sLkGY+mzyTBHcfVsBoabjbvMtXwkg/VHYtM9PbDg53Z4GqZqea4TPM/d3N9yuKZLcGDDep0XcvJoqv4Npik5AWk70VQLWEMB1Q3x2Tbee9Q2shkB49uwfKdgOQNA3qvqVBGSm4+szofvuOS8yXDvmMAwLgYQF9Ywn40x72HjX5Mj7wdvP+nsCZtmI93QwoDdBMOA2AaxcaCjdJkyhJ1ia6LV7jmRrBFDeg3G7eW4HEH/Zusr/aOzQpLHi7dlFdZwkDzoqvpC2RlrANtJlPBpQmd+ejjQz4xh02OzPZbt5jYcYVV8hjvIU/2YDSZGuNDBT/212xwVuqyvjdBBXcffecbwsykGBPB5oBpcmzacRHlyZmB5ueq8y7U6Y/xwV53gaU5oeyd7WCGWiguG9CPEdsv1nnA9MoTdwO0/AcaTYVSM5vkzDjozJH2id+S8GzQX93iCY1Fj5DLPitR2MDAhgl4A7M86UaZzWKkm4efZf2y4moElKsSB2kWqXPVFEH1IgNc3uDwNl1C+buz/UNKE1uXbzXMb1j8ELv3X85+O/uNy8TKhrhAUquiImyWoFwLSlQahp30eQNIIUluD4tXQJMYqK4RVBUH+/IwXJG83dA9/KoqMmRGRdXSIJqir1QpadBPEo8rplLi+fdO7m7ZUcOlbm8XUTtHhwqOOJQQkFUvrtIihIfDShNavthu42IyQ2zOSIq0S9FSltaSzDR1S+lOXi0uZpEE6/5+n2GqJ+q0M11TXznmlkRDcejNg+nTNQ3VSO2I8VsIVOfs00Q83OFvOfMmyPTEC017y2Z91ZZY7QVxu4TfwdFlSeuBTA45+DF8OChGnbt0a8IK1zLI01Sc79PhlqiKeoQBDBsMuDRCD2lh4RmqwUjmln0UfgePKrmlePGttP8Na6OWP6RAC/NvNfuDyDaXyg4gHMJFn/cEi8bVxOJNwCVaIGiXRHB40rfhYoGWFBQkJjWySzdcFwLhtT13oWWE7m5wea1hrc6/+YgjD0mTFu3MKdbS/WJK+wtYPoMRXKI5drUcu8umultcm+R7Uh8h5AJHsSKSleRBJOcYsNxIJoKFLWZhmKBfDf1nIdMEKZk7qPiIOiRxobdIFzzsXNhBfpAChn7DGsBEh0VaYMySGj7saAf0p+WHQaUJvek5fZkY+C2olz+dqiwVCSOH7fhGqHHd1BodqP7O+ADQmvc2ad2LHw+6qvDxUC4Z8ABE/ps1H0wFvbZAVKtHWvNDTOWkxDR5xqUzX7engF2zmUSDShN7knOichsQJuC0/76BaDMBWZSBTQkH1ckm5Xr3jgw4wgu7TfsEj3Ec83CjhkqkNTwLSae7TtiIQRFZD4H4vhA4Xp/B0V/8IYJ9vUMgHLXcc6Vd2E0MbmFD1gKsIQMHcgtSLsLSsd/I5jdo0LrHDKAznVt9AVBl0FRUCII9J5PVNgbEj113lYsWAELUxg5ME1Vj2oFzTVci3BuWTIma/slr9WqgdNMKK3FCW2bqdkt+Tdb4puLSuDwyv2maYIm9QufKUCB+CoD0Zr3gB3zc/gMYd1lfLLRMnNM3B0Fc+INizlEhndIeZc5s1uai1YRaS4JWrkFrX3PGYK5T4B5KCB1X2s9DYzvuiEBo1ZhCZjpbfIQVsJWlWY4LQyDIwja5FAwdz7zgQUgWNIUbM6CigUm8lwR/6uSf+k2qhQVGKD0mWj3X781oDQxv2k+qCOZvBxQ9leu3r5m98QTk2HjFBzKL4Zwfu13GoTsrEYIwMWUz9tMb5NnyyKClYrOgjBXkQkwxYwPdkTXA+LfTGmfW7aonXPmW5KHDsosoONKZPIl725giP0gHHBJepMBpYmkgQDjDO9XAtx4g37SpTnsIxPgwEUjNBFz6RkGYu4CUxE+og3uE4AcVz74wgSYPTJZvUCCd4S2NKz8/mKFj3lkaFVO4LM6rrlYdBahtt7ef0drUyfuoaAcf5fJQgl3MD+Rqc7dMHnNErUoFNJ/ShkAsHKBEgxyQ0KjbZlKTrRZGweUceN3zjEXODoXZwmYj9JEPI2dUI7qPbMxD5niDcMNfHC1mpVUbKFk7ri6jQchdxsfOl/uN5+xddu28/0x3Wv+b8cEqk6CdQEL5x1Wen8l1KVR0ihNTBwTjOiEAqofSGsIieyTTljU4wY9amDD387jPSi18TFznS4BUJ9o3lMZJfjQaQklZy2N/JDw6WEq1LiD3jYdAj+v4NiOTEpjljtpQGlS0hDqPbNoO2JWeuWCDDcAybhAIx0y4O8U1cJnnmLLmKsfpNe5R0RvYLiMfWHxiVpN8z1BGzoIVXfGjdxULTpUPMqRDxnXSaM0050BpYmriHw2SlPPF2iq5ytH7+NKKY2jYi4Gxb+fmQNoNn01QadYAJIl77sViifTyvA+EzF3C33kjSKFFEiWlHR4+coDznyUJtkF+1ZZWIJbjMcrB23iSlppUGhJQalJnRSHBWRA+63wwAHl+z5mgkVeIGqX9t2WfI59IStC4zqp4csaUJqowfK4QsGDs/tdaSZsYF7Dwo2pDRKMSs6lZmOfKlP+horDCwpT/46VpjNXnQgqigHjPklrHAJ9rdltQGlSCpbfC0/6OeDwjalnKGlkkRCxo7IFbRRoNJzjf1QCOB1fIPcrnZu3aU4H5dzM72DMNPqK7v/9rmPhAdVP9zkVzMtpep5BOa6oeK/zNaXvhRXaFGe7SJqP0sQV+une3H/kY65tLG5jOlZoS5DohJfb2CPJlkn5C+f6iQ3xW2pN5nH6vSed/nzBNaRKNx1JjcTVeUZlTvdRaOVbczieEwRzIDSh3NjwvEWSeRQUlkiPuI9AwDYUtBGupqoZUJq4ShIvx5dbSiIeK8c0LuXKLdBM1ojwjgmwr5nLtUvOBeRzhIX9kMaFa25Y4LY5MEA5GlBaVs61nyvaa15tPqOtYbcG22EGyUNNtHstoHy0tEdL43RVHDtgKsaMO95cQMxArTYGdiDsXt5RL3jneJpR0AbFTKM0rbBGGvRpE+YiNWuGHZUcow2+QCAu4+9in+ZwRS6oSfn7bQsSH0YDStNWt9AeO9Q7JfecLUm320ONxvkZGobCEhKdDn3ioBh3BP4m5VSoosSHlweqPWiyrcxFWT8qOHFzCtwPp8uXvtWhZfvAPU0dg2NJ4Mt4lCZOWYjgc4Uy/zBd5/1OXCi3Kg9msh4rA3NeZ37oWyk7wExvE40mWaNFukyZtrBiaqSJCS08MjAJCFUHnAGlBWtcJmjzmQHJiLiFuCthowRL8/OZuA0SI1ZdVwaU7iaUlHuRg6Liysn9TQMCFAjpBL/lYTKD9npQmv/exIDSJAuSUtXto1DUISJKUHC8T7KbrjEWRjSBZK4Et28rA0ib1LgyzxRIf29uTmDhM9HWuVGZhmhAaSbwwz6XVKT25HSVXeYqOcBEuwFRbVzGT9qS3HJI5PsOCzetNkUPClwXHWnMFROdF2vT8+i8AKlihPmeB0LCdsga0PASU/dZ4xkMKB+QcwjuOUxvqSxWKCRbR1JYAWfA5DSq2XzXEojHafMPFfO8JmUIUHaIF9rc4rYZ54Kyax6l5YFQRLkl40kdBG8ZIO6EQxNIk7G+0EIwoLxTMAMjnP/ZIFL16lBZdahF5jgtBcaV/PeFwaevaYzHiqINa4Hkp6JZWKqyeaPg9zUFVC1AbRNKD+9cczgp4+n7o5njrwYMZnZnSu2vVQGmxDSrAUm6yd3G1dRBALzO1bs7ojBuDKhbdq/sCkEy1cb37ZFcaBbMuS5QxjtJU/Q3fAav4G2OpCAHB5Yh4UvdMpItBcBwGTVI1PLU9E0/KHr2LO0PNB9SIByUIdMfu1OY9QaUprmpGl3dq38yXCGI1GT8oz0JNHA0psMGHR85EGoFkDwnqoW3gnZ4cH8HprpM+mePfJxAAkklz8H5PUOigjmgFreQeI/9owR4XszUtKIYBWMNG7/XRgAD2rsnoODNSTBVD1dkCXiGIZDyOw6ozQEXLdeyEM4IxEbEbz0WAhWnIUamzUMkB1fKZ+kMKPdppsYd952xw6M+iHQSUh7Pwr+1K/r0uDXGAcwggDjunZ6bi1zXQ+4eQ2EDs45wPfHcD5n2EwMDvN6Z6e229lWFjUos3Urru/eir3CFlElXWa7/zABtg+pN3sKvC5Xz55W/7RU9rTX9yD2ZfyBKC+2XA6RvUNhgPxpQKgsxhEQ2QaqhPa5W3e4UKOYyZUFwlMOCiHJ/BRDe0s8KGZM/d2gG1KSL4xVuCfAgvPNUVfXcOweyvkHIs9f0qmkVhzdkOKGOyYzi5hiucEg9PeG8c+4hTcutrhtXqsYzb75G0JzGKx9E2l7ZUdCWbqVpNxseImtaUNK1vACEGs3YmY/SZE/l791KQDlWRMQtWHabSt17n0MzvS044faWm31esXWqVNyhrxxfS8xFysuLC01+uNI6hRUCk7mUyWsE/7RB05hwFUTGdQCFroG7AcpoYPkQzwIrli0bBP9ZV1EAoWFI5JHQe5YUoYAMUf4W62Ek/EnI+NrxoRDIHMdMXrdk+raKA4gDvkii3rRjJTBkd1iYyWUapYnbml6z9BQPQgDAoxS1cWFdS0jcV+L3DRUcQLdgPmDhPlirinsQ/Mad0LSNdpzU+Ka9sB6eVl42NEEesa9IvIP0w7V8lRL/rlHmHEMm95nyCENGW4aMab+02nWsXPtcFaRGEZQElNXTZA4uV5D/DajC0BKXC2TI7jRZoHvEOg+vK1BTrKOd213B3TWoQj1KD5ToTudE326PQKLLgHFIFM5oCwpGUPpKyo2wtZ+M4yrOIOYEzfLd/VfYOCCfLdUSBwGE5vzsEe1lL9CWuINhZLCgQ3nzUhENT95j/0g+yiXmgBQ8MLPc3azPTbuSyXfOmLQe8V1xzxzIkLAx9zNlqrYZE35Qam1bNjCL7u9UvhQwYY1vILxDepB4khkzFhxcmj5FOWVGusc7mvtIeMsd08/dKQs8PyRQapvZW78Rd9MIeL9Sk6Y3Rf3DHChyeduRAWfv+PYRbYF7IVXBe40DPBZq4PPzHJCG5TNR+pF5nhpALLEGT0IqaUeqpMOzxDBeKjTI79MiH62whdtzUKdbsaPd24rvOyiud1wB6E9MqTIoeL8S0Zu75+DyvXMkk3ic9thQOXclNQZi4SGmVYIi6qn0NEA5Tg/9reIlmfl9/wR0DJbnFXx535XUolqwxFWGSg68UlCUDoF+4TwPme98Vxa7GDLvLQrace3hOI/v5J6kwvmITOxg2RJ3WaW8WVETHFGVmEOBuR3JWoqFoDMoKS4BFbwdKlI0U6AxX7MpWAd43J3ywAqonmQoBOSW0VAHdL0afunsWjsIJeRSnTdPj9ozBxJUh36FiNU9guQjAfvsF1uzJH9Ea6Ml3QUhEeAY0SdW3m8uodYxvjPcGldzn4ACL9jXlqLgBOQXxGtkzOwNadyQaFnbV4LLQIjgQLJoluZbB6TZdwiQPfnO8CxdGCOpxLyVw9s0xtsQ0MeNKDEDk1myNoc2oi6FkACbmmuVHgxrjNstHDttHxuQCR6F4sXtwvVO21hgUH6KOqv/XC4XQDm4wwYVgKTIHpfGFa+gNcbE33JatEfgk1qYe6k3idPgevMVu0fxO+P2vUD8kKGi2dm3R9YC1wZKmwUTE3cXlC+u6dqY8A02mWZk4wSUdohaF0YTk4fSKH2m1/dIvguZYI2BpGmUJiYPB5Qfbp2GXacVYxEGlCYmJrsDS5wb7iqCSzNImhhQmpg8tLwzvbRdJnI9R+BNDChNTNyzFD/BH89UAwqI3hNs2gwoTUyeVTxTmfwRa8LeRP4H9X/a9Mss0qQAAAAASUVORK5CYII=" alt="IUC">
+    <div class="ev"><span id="ev">Konvokesyen IUC ke-12</span><small id="evEn">IUC 12th Convocation</small></div>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <section class="now" id="now" aria-live="polite">
+    <div class="lbl">Di pentas <span>· Now on stage</span></div>
+    <div id="nowBody"></div>
+  </section>
+
+  <section class="next" id="next">
+    <div class="nhead"><div class="lbl">Seterusnya <span>· Up next</span></div><div class="cnt" id="cnt"></div></div>
+    <ol class="list" id="list"></ol>
+  </section>
+</div>
+
+<div class="ctl" id="ctl">
+  <button id="modeBtn" type="button"></button>
+  <button id="fsBtn" type="button">Skrin penuh</button>
+</div>
+<div class="dot" id="dot" title="Sambungan"></div>
+<div class="net" id="net" hidden>Menyambung semula…</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C = window.APP_CONFIG || {};
+if (C.EVENT_NAME) $('ev').textContent = C.EVENT_NAME;
+
+function api(params){
+  var C = window.APP_CONFIG || {};
+  if (C.PENTAS_API_URL) C = Object.assign({}, C, { API_URL: C.PENTAS_API_URL });   // API Barisan Pentas (projek berasingan)
+  if (!C.API_URL || !/^https?:\/\//.test(C.API_URL)) return Promise.reject(new Error('API_URL belum ditetapkan dalam config.js'));
+  var opt = { credentials: 'omit', redirect: 'follow' };          // TANPA kuki Google
+  var req = params.action === 'email'
+    ? fetch(C.API_URL, Object.assign({ method: 'POST', body: JSON.stringify(params) }, opt))   // text/plain: tiada preflight
+    : fetch(C.API_URL + '?' + new URLSearchParams(params).toString() + '&_=' + Date.now(), opt);
+  return req.then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+            .then(function(t){ try { return JSON.parse(t); } catch (e) { throw new Error('Jawapan pelayan tidak sah. Semak API_URL & tetapan deploy (Anyone).'); } });
+}
+
+// Mod paparan: ?papar=sekarang = nama di pentas SAHAJA (skrin utama). Lalai = pentas + seterusnya.
+const qs = new URLSearchParams(location.search);
+let ONLY = qs.get('papar') === 'sekarang';
+function paintMode(){
+  document.body.classList.toggle('only', ONLY); $('next').hidden = ONLY;
+  $('modeBtn').textContent = ONLY ? 'Tunjuk barisan' : 'Nama di pentas sahaja';
+  fitAll();
+}
+$('modeBtn').onclick = () => {
+  ONLY = !ONLY; paintMode();
+  const u = new URL(location.href); if (ONLY) u.searchParams.set('papar', 'sekarang'); else u.searchParams.delete('papar');
+  try { history.replaceState(null, '', u); } catch(e){}
+};
+
+// ---------- lukis ----------
+let D = null, lastV = -1, lastNowKey = null, lastFirstKey = null;
+const keyOf = x => x ? (x.seq + '|' + x.nama) : '';
+
+function render(d){
+  const nowKey = keyOf(d.now), first = (d.wait || [])[0];
+  const advanced = lastNowKey !== null && nowKey !== lastNowKey;
+  const shifted = advanced && nowKey && nowKey === lastFirstKey;   // nama pertama barisan naik ke pentas
+  D = d;
+  if (d.ev) $('ev').textContent = d.ev;
+  if (d.ev_en) $('evEn').textContent = d.ev_en;
+
+  // graduan di pentas
+  const card = $('now'), body = $('nowBody');
+  if (d.now) {
+    card.classList.remove('idleCard');
+    if (advanced || !body.dataset.k || body.dataset.k !== nowKey) {
+      body.innerHTML = '<div class="seq">SEQ ' + esc(d.now.seq) + '</div><div class="name" id="nm">' + esc(d.now.nama) + '</div>' +
+        (d.now.prog ? '<div class="prog">' + esc(d.now.prog) + '</div>' : '');
+      body.dataset.k = nowKey;
+      if (advanced) { body.classList.remove('rise'); void body.offsetWidth; body.classList.add('rise'); }
+    }
+  } else {
+    card.classList.add('idleCard');
+    const idleKey = '-' + (d.wn ? 1 : 0);
+    if (body.dataset.k !== idleKey) {
+      body.innerHTML = '<div class="name" id="nm">' + esc(d.ev || C.EVENT_NAME || 'Konvokesyen IUC') + '</div><div class="prog">' +
+        (d.wn ? 'Majlis akan bermula · The ceremony is about to begin' : 'Sila tunggu · Please wait') + '</div>';
+      body.dataset.k = idleKey;
+      body.classList.remove('rise'); void body.offsetWidth; body.classList.add('rise');
+    }
+  }
+
+  // seterusnya
+  const list = $('list'), w = d.wait || [];
+  list.classList.remove('shift');
+  const rows = w.map(x => '<li><span class="s">' + esc(x.seq) + '</span><span class="n">' + esc(x.nama) + '</span><span class="p">' + esc(x.prog || '') + '</span></li>');
+  list.innerHTML = rows.length ? rows.join('') : '<li class="more empty">Tiada graduan dalam barisan · No graduates in queue</li>';
+  $('cnt').textContent = d.wn ? d.wn + ' menunggu · waiting' : '';
+  if (shifted && !ONLY) { list.classList.remove('shift'); void list.offsetWidth; list.classList.add('shift'); }
+  lastNowKey = nowKey; lastFirstKey = keyOf(first);
+  fitAll();
+}
+
+// Muatkan nama panjang: maksimum 2 baris (3 untuk skrin tegak), saiz sebesar mungkin
+function fitName(){
+  const el = $('nm'); if (!el) return;
+  const card = $('now'), cs = getComputedStyle(card);
+  const W = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const other = [...$('nowBody').children].filter(x => x !== el).reduce((a, x) => a + x.offsetHeight, 0) + $('now').querySelector('.lbl').offsetHeight;
+  const H = card.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - other - 40;
+  const lines = innerHeight > innerWidth ? 3 : 2;
+  let lo = 18, hi = Math.min(innerHeight * (ONLY ? .2 : .13), 220);
+  el.style.whiteSpace = 'normal';
+  for (let i = 0; i < 14; i++) {                         // carian binari saiz huruf
+    const mid = (lo + hi) / 2; el.style.fontSize = mid + 'px';
+    const fits = el.scrollWidth <= W + 1 && el.offsetHeight <= Math.min(H, mid * 1.08 * lines + 2);
+    if (fits) lo = mid; else hi = mid;
+  }
+  el.style.fontSize = Math.floor(lo) + 'px';
+}
+// Bilangan baris "seterusnya" ikut ruang skrin
+function fitList(){
+  if (ONLY) return;
+  const list = $('list');
+  list.querySelectorAll('[data-auto]').forEach(x => x.remove());
+  const items = [...list.children], gap = parseFloat(getComputedStyle(list).rowGap) || 8;
+  items.forEach(li => li.hidden = false);
+  const sec = $('next'), max = sec.clientHeight - sec.querySelector('.nhead').offsetHeight - 6;
+  let used = 0, shown = 0;
+  for (const li of items) { used += li.offsetHeight + (shown ? gap : 0); if (used > max) li.hidden = true; else shown++; }
+  const first = items[0]; if (first) list.style.setProperty('--rh', (first.offsetHeight + gap) + 'px');
+  const more = (D && D.wn ? D.wn : 0) - shown;
+  if (D && D.wait && D.wait.length && more > 0 && shown > 0) {
+    items[shown - 1].hidden = true;                          // ganti baris terakhir dengan "+n lagi"
+    const li = document.createElement('li'); li.className = 'more'; li.dataset.auto = '1'; li.textContent = '+ ' + (more + 1) + ' lagi · more';
+    list.appendChild(li);
+  }
+}
+function fitAll(){ fitName(); fitList(); }
+let rT = 0; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(fitAll, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
+// ---------- data: tanya pelayan setiap 1.5 saat + terus dari halaman kawalan (pelayar sama) ----------
+let fails = 0, bcUntil = 0, lastChange = Date.now(), older = 0;
+let lastSig = '';
+function accept(d, force){
+  if (!d || !d.ok) return;
+  const v = Number(d.v) || 0;
+  if (!force && v < lastV && ++older < 3) return;            // data lama (3 kali berturut = barisan dimulakan semula)
+  older = 0;
+  lastV = v;
+  const sig = JSON.stringify([d.now, d.wait, d.wn, d.ev]);
+  if (sig === lastSig) return;                               // tiada perubahan: jangan lukis semula
+  lastSig = sig; lastChange = Date.now();
+  render(d);
+}
+async function poll(){
+  let wait = 1500;
+  try {
+    const d = await api({ action: 'pentas' });
+    if (d && d.ok && !Array.isArray(d.wait)) {               // API lama: belum ada Barisan Pentas
+      $('dot').classList.add('off'); $('net').textContent = 'API belum ada Barisan Pentas. Semak PENTAS_API_URL dalam config.js.'; $('net').hidden = false;
+      setTimeout(poll, 10000); return;
+    }
+    if (Date.now() > bcUntil) accept(d, false);
+    fails = 0; $('dot').classList.remove('off'); $('net').hidden = true; $('net').textContent = 'Menyambung semula…';
+  } catch(e) {
+    fails++; $('dot').classList.add('off'); if (fails >= 3) $('net').hidden = false;
+    wait = Math.min(8000, 1500 * fails);
+  }
+  if (document.hidden) wait = Math.max(wait, 8000);
+  else if (Date.now() - lastChange > 30 * 60000) wait = Math.max(wait, 5000);   // lama tiada perubahan: perlahankan
+  setTimeout(poll, wait);
+}
+try {
+  const bc = new BroadcastChannel('iuc-pentas');
+  bc.onmessage = e => { const m = e.data || {}; if (m.t === 'state' && m.d) { bcUntil = Date.now() + 4000; accept(m.d, !!m.force || Number(m.d.v) >= lastV); } };
+} catch(e){}
+poll();
+
+// ---------- jam, skrin penuh, kursor, skrin tidak tidur ----------
+const pad = n => String(n).padStart(2, '0');
+function tick(){ const d = new Date(); $('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+tick(); setInterval(tick, 5000);
+function toggleFs(){
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+  } catch(e){}
+}
+$('fsBtn').onclick = toggleFs;
+document.addEventListener('fullscreenchange', () => { $('fsBtn').textContent = document.fullscreenElement ? 'Keluar skrin penuh' : 'Skrin penuh'; setTimeout(fitAll, 150); });
+addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') toggleFs(); });
+let idleT = 0;
+function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 3000); }
+['mousemove', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, wake, { passive: true })); wake();
+let lockW = null;
+async function keepAwake(){ try { if ('wakeLock' in navigator && !document.hidden) lockW = await navigator.wakeLock.request('screen'); } catch(e){} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
+keepAwake();
+paintMode();
+render({ ok: true, v: -1, now: null, wait: [], wn: 0, dn: 0 });
+}
+</script>
+</body>
+</html>
